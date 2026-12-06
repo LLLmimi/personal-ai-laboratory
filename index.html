@@ -1,39 +1,110 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ja">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f8edf3"><title>Personal AI Laboratory</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f7dce8">
+<title>Personal AI Laboratory</title>
 <style>
-:root{--bg:#f8f5f7;--panel:#fff;--ink:#29232a;--muted:#817782;--pink:#e9a9c8;--deep:#b95f8e;--line:#eee5eb}
-*{box-sizing:border-box}body{margin:0;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:radial-gradient(circle at 90% 0%,#f9e7f0,transparent 30%),var(--bg)}
-.wrap{max-width:1000px;margin:auto;padding:28px 18px 50px}header{display:flex;justify-content:space-between;gap:15px;align-items:center;margin-bottom:25px}
-.eyebrow{color:var(--deep);font-size:12px;letter-spacing:.16em;font-weight:bold}h1{font-size:clamp(25px,5vw,38px);margin:6px 0}.sub,.hint,.date{color:var(--muted);font-size:14px}
-.hero,.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 12px 32px #41233510}
-.hero{background:linear-gradient(120deg,#fff,#fff7fb);margin-bottom:18px}.hero h2{margin:0 0 8px}.hero p{margin:0;color:var(--muted);line-height:1.7}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}.card h3{margin:0 0 10px}.hint{margin:0 0 12px;line-height:1.5}
-textarea,input{width:100%;border:1px solid var(--line);border-radius:11px;padding:12px;font:inherit;background:#fffcfe;color:var(--ink)}textarea{min-height:95px;resize:vertical}
-button{border:0;border-radius:30px;background:var(--deep);color:white;padding:10px 16px;font-weight:bold;cursor:pointer;margin-top:9px}
-.list{display:grid;gap:8px;margin-top:12px}.item{background:#fff8fb;border:1px solid var(--line);padding:10px 12px;border-radius:11px;overflow-wrap:anywhere;line-height:1.5}
-.item small{display:block;color:var(--muted);margin-top:4px}.empty{color:#a69ba4;font-size:13px;padding:7px 0}
-.taskrow{display:flex;gap:8px}.taskrow input{flex:1;min-width:0}.taskrow button{margin:0;white-space:nowrap}.task{display:flex;gap:9px;align-items:center}.task input{width:auto;accent-color:var(--deep)}.task.done span{text-decoration:line-through;color:#aaa}
-footer{text-align:center;color:var(--muted);font-size:12px;margin-top:22px}
-@media(max-width:650px){.grid{grid-template-columns:1fr}header{align-items:flex-start;flex-direction:column}.wrap{padding:20px 14px 40px}}
-</style></head>
-<body><main class="wrap">
-<header><div><div class="eyebrow">MY PERSONAL WORKSPACE</div><h1>Personal AI Laboratory</h1><div class="sub">考える・記録する・試してみる。自分だけの研究室。</div></div><div class="date" id="today"></div></header>
-<section class="hero"><h2>今日の研究テーマは？</h2><p>気になったこと、学びたいこと、試してみたいアイデアを集めていきましょう。入力内容はこのブラウザ内に保存されます。</p></section>
-<section class="grid">
-<article class="card"><h3>📝 アイデア・研究メモ</h3><p class="hint">思いついたことや、あとで調べたいことを記録。</p><textarea id="noteInput" placeholder="例：AIを使って学習効率を高める方法…"></textarea><button onclick="saveText('noteInput','notes','notes')">メモを保存</button><div class="list" id="notes"></div></article>
-<article class="card"><h3>☑ 今日のタスク</h3><p class="hint">小さな一歩に分けて進捗を見える化。</p><div class="taskrow"><input id="taskInput" placeholder="タスクを入力"><button onclick="addTask()">追加</button></div><div class="list" id="tasks"></div></article>
-<article class="card"><h3>🔎 調べたいこと</h3><p class="hint">疑問をストックして、ひとつずつ解決。</p><textarea id="questionInput" placeholder="例：大規模言語モデルはどう学習する？"></textarea><button onclick="saveText('questionInput','questions','questions')">疑問を保存</button><div class="list" id="questions"></div></article>
-<article class="card"><h3>🌱 研究ログ</h3><p class="hint">今日できたことを短く残しておこう。</p><textarea id="logInput" placeholder="今日わかったこと・試したこと…"></textarea><button onclick="saveText('logInput','logs','logs')">ログを保存</button><div class="list" id="logs"></div></article>
-</section><footer>Personal AI Laboratory · データはこの端末のブラウザに保存されます</footer></main>
+:root{--pink:#d96b9a;--pink2:#f8e5ee;--ink:#27212a;--muted:#827783;--line:#eee5eb;--paper:#fff;--bg:#fbf7fa;--dark:#352b37;--green:#638b78;--amber:#b8864d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Noto Sans JP","Hiragino Kaku Gothic ProN",sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer}.app{max-width:1180px;margin:auto;padding:22px}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:22px}.eyebrow{font-size:11px;letter-spacing:.2em;color:var(--pink);font-weight:800}.brand{font-size:clamp(24px,4vw,34px);font-weight:850;letter-spacing:-.04em;margin:4px 0}.sub{color:var(--muted);font-size:13px}.header-actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:white;color:var(--ink);border-radius:12px;padding:10px 14px;font-size:13px;font-weight:700}.btn.primary{background:var(--pink);border-color:var(--pink);color:white}.btn.dark{background:var(--dark);color:white;border-color:var(--dark)}.btn.small{padding:7px 10px;font-size:12px}.btn.danger{color:#b34f67}
+.layout{display:grid;grid-template-columns:220px 1fr;gap:18px}.sidebar,.panel,.stat,.hero{background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:0 5px 22px #4b24400a}
+.sidebar{padding:12px;height:max-content;position:sticky;top:12px}.nav{display:flex;align-items:center;gap:10px;width:100%;border:0;background:transparent;padding:13px 12px;text-align:left;border-radius:12px;color:#655b67;font-weight:700;font-size:13px}.nav.active{background:var(--pink2);color:#9d416d}.nav span:first-child{width:20px;text-align:center}.side-note{margin:18px 8px 5px;padding:13px;background:#fbf4f8;border-radius:12px;font-size:11px;color:var(--muted);line-height:1.7}
+main{min-width:0}.hero{padding:22px 24px;background:linear-gradient(115deg,#fff 20%,#fae8f0 100%);margin-bottom:16px;display:flex;justify-content:space-between;gap:20px;align-items:center}.hero h2{font-size:22px;margin:5px 0 7px}.hero p{margin:0;color:var(--muted);font-size:13px;line-height:1.7}.hero-mark{font-size:48px;opacity:.8}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}.stat{padding:15px 17px}.stat .k{font-size:11px;color:var(--muted)}.stat .v{font-size:27px;font-weight:850;margin-top:5px}.stat .hint{font-size:10px;color:var(--muted)}
+.content-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:14px}.panel{padding:18px;margin-bottom:14px}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}.panel h3{margin:0;font-size:15px}.muted{color:var(--muted);font-size:12px}.stack{display:grid;gap:9px}.item{border:1px solid var(--line);border-radius:13px;padding:12px 13px;display:flex;justify-content:space-between;gap:12px;align-items:center}.item strong{font-size:13px}.item p{font-size:11px;color:var(--muted);margin:5px 0 0;line-height:1.5}.tag{display:inline-block;padding:4px 8px;border-radius:99px;background:#f6edf2;color:#9b5576;font-size:10px;font-weight:700;margin:0 4px 3px 0}.tag.green{background:#edf5f0;color:#507b65}.tag.amber{background:#fbf2e7;color:#9b713d}.empty{padding:24px;text-align:center;color:var(--muted);font-size:12px;border:1px dashed #e7d9e2;border-radius:13px}
+.section-title{display:flex;justify-content:space-between;align-items:end;margin:4px 0 14px}.section-title h2{margin:0;font-size:23px}.section-title p{margin:5px 0 0;color:var(--muted);font-size:12px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:grid;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:11px;color:var(--muted);font-weight:700}.field input,.field textarea,.field select,.search{width:100%;border:1px solid var(--line);border-radius:11px;background:#fff;padding:11px 12px;outline:none;color:var(--ink)}.field textarea{min-height:92px;resize:vertical}.field input:focus,.field textarea:focus,.field select:focus,.search:focus{border-color:#df91b3;box-shadow:0 0 0 3px #f8e5ee}
+.actions{display:flex;gap:7px;flex-wrap:wrap}.toolbar{display:flex;gap:8px;align-items:center;margin-bottom:12px}.toolbar .search{flex:1}
+.task{display:flex;align-items:flex-start;gap:10px}.task input{accent-color:var(--pink);margin-top:3px}.task.done strong{text-decoration:line-through;color:#a69ca6}
+.prompt{white-space:pre-wrap;background:#faf6f9;border:1px solid var(--line);padding:13px;border-radius:12px;font-size:12px;line-height:1.7;color:#5d5260}
+footer{text-align:center;color:#a69ba6;font-size:10px;padding:20px}
+.modal-back{position:fixed;inset:0;background:#20192388;display:none;align-items:center;justify-content:center;padding:16px;z-index:5}.modal-back.show{display:flex}.modal{background:white;border-radius:18px;padding:20px;width:min(620px,100%);max-height:90vh;overflow:auto}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.modal-head h3{margin:0}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#302833;color:white;padding:10px 16px;border-radius:99px;font-size:12px;display:none;z-index:8}
+@media(max-width:800px){.app{padding:14px}.layout{grid-template-columns:1fr}.sidebar{position:static;display:flex;overflow:auto;padding:6px;gap:3px}.nav{white-space:nowrap;width:auto;padding:10px}.side-note{display:none}.stats{grid-template-columns:repeat(2,1fr)}.content-grid{grid-template-columns:1fr}.hero{padding:18px}.hero-mark{font-size:36px}}
+@media(max-width:480px){header{align-items:flex-start;flex-direction:column}.header-actions{width:100%}.header-actions .btn{flex:1}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.section-title{align-items:flex-start;flex-direction:column;gap:10px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+ <div><div class="eyebrow">MY PERSONAL WORKSPACE</div><div class="brand">Personal AI Laboratory</div><div class="sub">考える。記録する。仮説を試す。知識を育てる。</div></div>
+ <div class="header-actions"><button class="btn" id="exportBtn">データを書き出す</button><button class="btn" id="importBtn">読み込む</button><button class="btn primary" id="quickAdd">＋ 新規作成</button><input type="file" id="importFile" accept="application/json" hidden></div>
+</header>
+<div class="layout">
+<aside class="sidebar">
+ <button class="nav active" data-page="home"><span>⌂</span>研究室ホーム</button>
+ <button class="nav" data-page="projects"><span>▦</span>研究プロジェクト</button>
+ <button class="nav" data-page="experiments"><span>⚗</span>実験・検証ログ</button>
+ <button class="nav" data-page="knowledge"><span>▤</span>知識データベース</button>
+ <button class="nav" data-page="tasks"><span>☑</span>研究タスク</button>
+ <button class="nav" data-page="ai"><span>✧</span>AI研究アシスタント</button>
+ <div class="side-note">研究の基本サイクル<br><b>問い → 仮説 → 実験 → 観察 → 考察 → 次の問い</b><br><br>入力データはこのブラウザ内に保存されます。</div>
+</aside>
+<main id="main"></main>
+</div>
+<footer>PERSONAL AI LABORATORY · Your ideas, experiments and knowledge in one place.</footer>
+</div>
+<div class="modal-back" id="modalBack"><div class="modal"><div class="modal-head"><h3 id="modalTitle">新規作成</h3><button class="btn small" id="closeModal">閉じる ✕</button></div><div id="modalBody"></div></div></div>
+<div class="toast" id="toast"></div>
 <script>
-const $=id=>document.getElementById(id),get=k=>JSON.parse(localStorage.getItem('pal-'+k)||'[]'),put=(k,v)=>localStorage.setItem('pal-'+k,JSON.stringify(v)),stamp=()=>new Date().toLocaleString('ja-JP');
-$('today').textContent=new Date().toLocaleDateString('ja-JP',{year:'numeric',month:'long',day:'numeric',weekday:'long'});
-function saveText(input,key,target){let v=$(input).value.trim();if(!v)return;let a=get(key);a.push({text:v,date:stamp()});put(key,a);$(input).value='';render(key,target)}
-function render(key,target){let a=get(key),box=$(target);box.innerHTML='';if(!a.length){box.innerHTML='<div class="empty">まだ記録はありません。</div>';return}a.slice().reverse().forEach((x,n)=>{let i=a.length-1-n,d=document.createElement('div');d.className='item';let t=document.createElement('div');t.textContent=x.text;let s=document.createElement('small');s.textContent=x.date;let b=document.createElement('button');b.textContent='削除';b.onclick=()=>{a.splice(i,1);put(key,a);render(key,target)};d.append(t,s,b);box.append(d)})}
-function addTask(){let v=$('taskInput').value.trim();if(!v)return;let a=get('tasks');a.push({text:v,done:false});put('tasks',a);$('taskInput').value='';renderTasks()}
-function renderTasks(){let a=get('tasks'),box=$('tasks');box.innerHTML='';if(!a.length){box.innerHTML='<div class="empty">タスクはまだありません。</div>';return}a.forEach((x,i)=>{let d=document.createElement('div');d.className='item task'+(x.done?' done':'');let c=document.createElement('input');c.type='checkbox';c.checked=x.done;c.onchange=()=>{a[i].done=c.checked;put('tasks',a);renderTasks()};let t=document.createElement('span');t.textContent=x.text;t.style.flex='1';let b=document.createElement('button');b.textContent='×';b.onclick=()=>{a.splice(i,1);put('tasks',a);renderTasks()};d.append(c,t,b);box.append(d)})}
-$('taskInput').addEventListener('keydown',e=>{if(e.key==='Enter')addTask()});render('notes','notes');render('questions','questions');render('logs','logs');renderTasks();
-</script></body></html>
+const KEY='personal-ai-lab-v2';
+const blank={projects:[],experiments:[],knowledge:[],tasks:[]};
+let db=load(),page='home',edit=null;
+function load(){try{return {...blank,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){return structuredClone(blank)}}
+function save(){localStorage.setItem(KEY,JSON.stringify(db));render()}
+function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function date(s){return s?new Date(s).toLocaleDateString('ja-JP'):'日付なし'}
+function toast(s){let t=document.getElementById('toast');t.textContent=s;t.style.display='block';setTimeout(()=>t.style.display='none',2200)}
+function id(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+function nav(p){page=p;document.querySelectorAll('.nav').forEach(b=>b.classList.toggle('active',b.dataset.page===p));render()}
+document.querySelectorAll('.nav').forEach(b=>b.onclick=()=>nav(b.dataset.page));
+function stat(label,value,hint){return `<div class="stat"><div class="k">${label}</div><div class="v">${value}</div><div class="hint">${hint}</div></div>`}
+function empty(msg){return `<div class="empty">${msg}</div>`}
+function item(title,desc,tag,kind,idv){return `<div class="item"><div style="min-width:0"><strong>${esc(title)}</strong><p>${esc(desc||'')}</p>${tag?`<span class="tag">${esc(tag)}</span>`:''}</div><div class="actions"><button class="btn small" onclick="editItem('${kind}','${idv}')">編集</button><button class="btn small danger" onclick="removeItem('${kind}','${idv}')">削除</button></div></div>`}
+function render(){
+ const m=document.getElementById('main');
+ if(page==='home'){
+ const active=db.projects.filter(x=>x.status!=='完了').length, pending=db.tasks.filter(x=>!x.done).length;
+ m.innerHTML=`<section class="hero"><div><div class="eyebrow">RESEARCH DASHBOARD</div><h2>今日の研究を始めよう。</h2><p>気づきを問いに変え、小さく検証し、再利用できる知識として残す。<br>あなたの好奇心を、継続できる研究プロセスに。</p></div><div class="hero-mark">✧</div></section>
+ <div class="stats">${stat('進行中のプロジェクト',active,'テーマを育てる')}${stat('実験・検証ログ',db.experiments.length,'試したことの記録')}${stat('知識メモ',db.knowledge.length,'蓄積した知見')}${stat('未完了タスク',pending,'次のアクション')}</div>
+ <div class="content-grid"><div><section class="panel"><div class="panel-head"><h3>進行中の研究プロジェクト</h3><button class="btn small" onclick="openForm('projects')">＋ 追加</button></div><div class="stack">${db.projects.filter(x=>x.status!=='完了').slice(0,4).map(x=>item(x.title,x.question||x.description,x.status,'projects',x.id)).join('')||empty('最初の研究テーマを登録しましょう。')}</div></section>
+ <section class="panel"><div class="panel-head"><h3>最近の実験・検証</h3><button class="btn small" onclick="openForm('experiments')">＋ 記録</button></div><div class="stack">${[...db.experiments].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,3).map(x=>item(x.title,x.result||x.method,x.outcome,'experiments',x.id)).join('')||empty('試したこと・調べたことを記録できます。')}</div></section></div>
+ <div><section class="panel"><div class="panel-head"><h3>次にやること</h3><button class="btn small" onclick="openForm('tasks')">＋ 追加</button></div><div class="stack">${db.tasks.filter(x=>!x.done).slice(0,5).map(x=>`<div class="item task"><input type="checkbox" onchange="toggleTask('${x.id}',this.checked)"><div style="flex:1"><strong>${esc(x.title)}</strong><p>${esc(x.due?'期限 '+date(x.due):'期限未設定')}</p></div></div>`).join('')||empty('未完了タスクはありません。')}</div></section>
+ <section class="panel"><h3>研究の進め方</h3><p class="muted" style="line-height:1.9">① 問いを明確にする<br>② 仮説と根拠を書く<br>③ 小さく実験する<br>④ 結果と予想の差を記録する<br>⑤ 次の問い・行動を決める</p></section></div></div>`;
+ }else if(page==='projects') listPage('研究プロジェクト','長期的に追いかけたいテーマを、問い・仮説・成果に分けて管理します。','projects');
+ else if(page==='experiments') listPage('実験・検証ログ','試した方法、観察した結果、そこから得た学びを残します。','experiments');
+ else if(page==='knowledge') listPage('知識データベース','後から検索・再利用できる形で、概念や学びを蓄積します。','knowledge');
+ else if(page==='tasks') tasksPage();
+ else if(page==='ai') aiPage();
+}
+function listPage(title,desc,kind){
+ const data=db[kind];const fields=kind==='projects'?['title','question','hypothesis','method','success','status']:kind==='experiments'?['title','project','method','result','learning','outcome']:['title','category','summary','source','keywords'];
+ const labels={title:'タイトル',question:'研究の問い',hypothesis:'仮説',method:'方法',success:'成功の定義',status:'ステータス',project:'関連プロジェクト',result:'結果・観察',learning:'学び・次の問い',outcome:'判定',category:'分類',summary:'要約・自分の言葉での説明',source:'出典・URL',keywords:'キーワード'};
+ const q=kind==='projects'?'問い：':'';
+ document.getElementById('main').innerHTML=`<div class="section-title"><div><h2>${title}</h2><p>${desc}</p></div><button class="btn primary" onclick="openForm('${kind}')">＋ 新規登録</button></div><div class="toolbar"><input class="search" id="filter" placeholder="タイトル・内容を検索…" oninput="filterItems('${kind}')"><span class="muted">${data.length}件</span></div><div class="stack" id="list">${data.map(x=>item(x.title,kind==='projects'?x.question:kind==='experiments'?x.learning:x.summary,kind==='projects'?x.status:kind==='experiments'?x.outcome:x.category,kind,x.id)).join('')||empty('まだ登録がありません。右上の「新規登録」から追加できます。')}</div>`;
+}
+function filterItems(kind){let q=document.getElementById('filter').value.toLowerCase();document.getElementById('list').innerHTML=db[kind].filter(x=>JSON.stringify(x).toLowerCase().includes(q)).map(x=>item(x.title,x.question||x.learning||x.summary||x.method,x.status||x.outcome||x.category,kind,x.id)).join('')||empty('該当する項目がありません。')}
+function tasksPage(){document.getElementById('main').innerHTML=`<div class="section-title"><div><h2>研究タスク</h2><p>研究を前に進めるための具体的な次の一歩を管理します。</p></div><button class="btn primary" onclick="openForm('tasks')">＋ タスク追加</button></div><section class="panel"><div class="stack">${db.tasks.map(x=>`<div class="item task ${x.done?'done':''}"><input type="checkbox" ${x.done?'checked':''} onchange="toggleTask('${x.id}',this.checked)"><div style="flex:1"><strong>${esc(x.title)}</strong><p>${esc(x.project||'プロジェクト未設定')} · ${x.due?'期限 '+date(x.due):'期限未設定'}</p></div><button class="btn small" onclick="editItem('tasks','${x.id}')">編集</button><button class="btn small danger" onclick="removeItem('tasks','${x.id}')">削除</button></div>`).join('')||empty('タスクはまだありません。')}</div></section>`}
+function aiPage(){document.getElementById('main').innerHTML=`<div class="section-title"><div><h2>AI研究アシスタント</h2><p>研究の壁打ち・仮説検討・文献読解に使う指示文を生成します。</p></div></div><section class="panel"><div class="field"><label>相談したいテーマ・問い</label><textarea id="aiTopic" placeholder="例：AIを使って学習内容の定着率を高める方法を検証したい"></textarea></div><div class="field" style="margin-top:12px"><label>AIに手伝ってほしいこと</label><select id="aiType"><option>研究計画を設計する</option><option>仮説と反証条件を考える</option><option>実験方法と評価指標を設計する</option><option>資料・論文を批判的に読む</option><option>結果を分析して次の問いを作る</option><option>専門知識を初学者向けに解説する</option></select></div><button class="btn primary" style="margin-top:13px" onclick="makePrompt()">AI相談用プロンプトを作る</button><div id="promptOut" style="margin-top:15px"></div></section><section class="panel"><h3>研究に使える基本フレーム</h3><p class="muted" style="line-height:1.9">・仮説：何が起きると予想するか<br>・根拠：なぜそう考えるか<br>・反証条件：何が観察されたら仮説を見直すか<br>・指標：何を測れば判断できるか<br>・再現性：他の日・条件でも同じ結果になるか</p><p class="muted">※このページはAIサービスと直接接続していません。生成した指示文をChatGPTなどに貼り付けて使います。</p></section>`}
+function makePrompt(){let t=document.getElementById('aiTopic').value.trim(),type=document.getElementById('aiType').value;if(!t){toast('テーマを入力してください');return}let p=`あなたは研究設計を支援するリサーチアシスタントです。\n\n研究テーマ・問い：${t}\n依頼：${type}\n\n次の原則で支援してください。\n1. 事実・推論・仮説を明確に区別する。\n2. 不明な点は不明とし、根拠のない情報を補わない。\n3. 反対仮説、限界、反証条件も示す。\n4. 実行可能な手順と評価指標を具体化する。\n5. 最後に、私が次に行うべき小さな行動を3つ提示する。\n\n出力は、目的／前提／分析／提案／限界／次のアクションの順に整理してください。`;document.getElementById('promptOut').innerHTML=`<div class="prompt" id="promptText">${esc(p)}</div><button class="btn small" style="margin-top:9px" onclick="copyPrompt()">プロンプトをコピー</button>`}
+function copyPrompt(){let t=document.getElementById('promptText').innerText;navigator.clipboard?.writeText(t).then(()=>toast('コピーしました')).catch(()=>toast('テキストを選択してコピーしてください'))}
+function openForm(kind,obj=null){
+ edit=obj?{kind,id:obj.id}:null;const title=({projects:'研究プロジェクト',experiments:'実験・検証ログ',knowledge:'知識メモ',tasks:'研究タスク'})[kind];document.getElementById('modalTitle').textContent=(obj?'編集：':'新規登録：')+title;
+ let defs={projects:[['title','タイトル','text'],['question','研究の問い','textarea'],['hypothesis','仮説','textarea'],['method','検証方法・計画','textarea'],['success','成功の定義・評価指標','text'],['status','ステータス','select',['アイデア','進行中','保留','完了']]],experiments:[['title','実験・検証タイトル','text'],['project','関連プロジェクト','text'],['method','方法・条件','textarea'],['result','結果・観察','textarea'],['learning','考察・学び・次の問い','textarea'],['outcome','判定','select',['支持','一部支持','不支持','保留']]],knowledge:[['title','タイトル・概念','text'],['category','分類','text'],['summary','要約・自分の言葉での説明','textarea'],['source','出典・URL','text'],['keywords','キーワード','text']],tasks:[['title','タスク','text'],['project','関連プロジェクト','text'],['due','期限','date']]};
+ let d=defs[kind],html=`<form id="entryForm"><div class="form-grid">`;d.forEach(([key,label,type,opts])=>{let val=obj?.[key]||'';html+=`<div class="field ${type==='textarea'?'full':''}"><label>${label}</label>${type==='textarea'?`<textarea name="${key}">${esc(val)}</textarea>`:type==='select'?`<select name="${key}">${opts.map(o=>`<option ${val===o?'selected':''}>${o}</option>`).join('')}</select>`:`<input name="${key}" type="${type}" value="${esc(val)}" ${key==='title'?'required':''}>`}</div>`});html+=`</div><div class="actions" style="margin-top:16px"><button class="btn primary" type="submit">保存する</button><button class="btn" type="button" id="cancelForm">キャンセル</button></div></form>`;
+ document.getElementById('modalBody').innerHTML=html;document.getElementById('modalBack').classList.add('show');document.getElementById('cancelForm').onclick=closeModal;document.getElementById('entryForm').onsubmit=e=>{e.preventDefault();let data=Object.fromEntries(new FormData(e.target).entries());if(kind==='tasks')data.done=obj?.done||false;data.id=obj?.id||id();if(kind==='experiments'||kind==='knowledge')data.date=obj?.date||new Date().toISOString().slice(0,10);let idx=db[kind].findIndex(x=>x.id===data.id);if(idx>=0)db[kind][idx]=data;else db[kind].unshift(data);closeModal();save();toast('保存しました')};
+}
+function closeModal(){document.getElementById('modalBack').classList.remove('show')}
+function editItem(kind,idv){let obj=db[kind].find(x=>x.id===idv);if(obj)openForm(kind,obj)}
+function removeItem(kind,idv){if(!confirm('この項目を削除しますか？'))return;db[kind]=db[kind].filter(x=>x.id!==idv);save();toast('削除しました')}
+function toggleTask(idv,v){let x=db.tasks.find(x=>x.id===idv);if(x){x.done=v;save()}}
+function quick(){let k=prompt('作成するものを選んでください：\n1 = 研究プロジェクト\n2 = 実験・検証ログ\n3 = 知識メモ\n4 = タスク');let map={'1':'projects','2':'experiments','3':'knowledge','4':'tasks'};if(map[k])openForm(map[k])}
+document.getElementById('quickAdd').onclick=quick;document.getElementById('closeModal').onclick=closeModal;document.getElementById('exportBtn').onclick=()=>{let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='personal-ai-lab-backup.json';a.click();URL.revokeObjectURL(a.href);toast('バックアップを書き出しました')};
+document.getElementById('importBtn').onclick=()=>document.getElementById('importFile').click();document.getElementById('importFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let x=JSON.parse(await f.text());if(!x||!Array.isArray(x.projects)||!Array.isArray(x.tasks))throw Error();if(confirm('現在のデータを読み込んだデータで置き換えますか？')){db={...blank,...x};save();toast('読み込みました')}}catch(err){alert('このファイルは読み込めませんでした。')}e.target.value=''};
+render();
+</script>
+</body></html>
