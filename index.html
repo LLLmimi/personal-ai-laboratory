@@ -50,18 +50,25 @@ a{color:#b63e75}
 .footer{color:#987985}
 .secretary-note{font-size:12px;color:#806d77}
 @media(max-width:520px){#secretaryOutput{min-height:220px}}
+
+/* カラフルなアバターとAI研究チーム */
+.team-home{margin:14px 0;padding:18px;background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(255,239,247,.90));border:1px solid #efb6d0}
+.team-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.team-head h3{font-size:19px;margin:3px 0 5px;color:#211820}.team-head p{margin:0;max-width:680px}.team-stats{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}.team-stats span{background:#fff;border:1px solid #f0c6d8;border-radius:12px;padding:7px 11px;color:#80606e;font-size:12px}.team-stats b{color:#b83f76;font-size:15px;margin-right:4px}.avatar-preview{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.avatar{width:46px;height:46px;border-radius:16px;display:grid;place-items:center;font-size:25px;border:2px solid #fff;box-shadow:0 4px 12px #4b25301c;flex:none}.avatar.small{width:40px;height:40px;font-size:22px;border-radius:14px}.av0{background:linear-gradient(145deg,#ffe0a8,#ffb8b8)}.av1{background:linear-gradient(145deg,#c8f2ff,#8bc9f3)}.av2{background:linear-gradient(145deg,#e9d4ff,#c1a0f5)}.av3{background:linear-gradient(145deg,#c9f4d7,#81d6a7)}.av4{background:linear-gradient(145deg,#fff0a8,#ffd36f)}.av5{background:linear-gradient(145deg,#ffd3e9,#f59ac4)}.av6{background:linear-gradient(145deg,#d7e5ff,#a8baf8)}.av7{background:linear-gradient(145deg,#d9f3ed,#8fd7c6)}.av8{background:linear-gradient(145deg,#ffe0c7,#f5ad80)}.team-note{font-size:11px;color:#8e7480;border-top:1px solid #f0d7e2;padding-top:10px}.department-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.department{background:linear-gradient(145deg,#fff,#fff7fb);border:1px solid #edc5d7;border-radius:17px;padding:14px;box-shadow:0 8px 24px #4b25300b}.department h3{margin:0 0 10px;color:#9f3d6c;font-size:14px}.member{display:flex;align-items:center;gap:9px;padding:8px 0;border-top:1px solid #f6e6ed}.member:first-of-type{border-top:0}.member-info{min-width:0;flex:1}.member-info b{display:block;font-size:12px;color:#30212a}.member-info small{display:block;font-size:10px;color:#917b86;line-height:1.45}.member-status{font-size:9px;color:#8c7a83;background:#f8eef2;border-radius:20px;padding:3px 7px;white-space:nowrap}.team-intro p{color:#725d68;margin:0}.collab-steps{padding-left:22px;margin:0}.collab-steps li{padding:6px 0;color:#a33e70}.collab-steps span{display:block;color:#806d77;font-size:12px}.team-home .btn{white-space:nowrap}
+@media(max-width:650px){.department-grid{grid-template-columns:1fr}.team-head .btn{width:100%}.team-stats{gap:6px}.team-stats span{font-size:11px;padding:6px 8px}}
+
 </style>
 </head>
 <body>
 <div class="shell">
 <header class="top">
  <div class="brand"><div class="sigil">P·AI</div><div><div class="eyebrow">個人研究・開発システム</div><h1>個人用ＡＩ研究室</h1><div class="status">● システム稼働中・端末内保存</div></div></div>
- <div class="top-actions"><button class="btn" id="exportBtn">↓ EXPORT</button><button class="btn" id="importBtn">↑ IMPORT</button><input id="importFile" type="file" accept="application/json" hidden></div>
+ <div class="top-actions"><button class="btn" id="exportBtn">↓ データ保存</button><button class="btn" id="importBtn">↑ データ読込</button><input id="importFile" type="file" accept="application/json" hidden></div>
 </header>
 <div class="layout">
 <aside class="side">
  <div class="side-label">研究室メニュー</div>
  <button class="nav active" data-page="overview"><span>⌂</span>ホーム</button>
+ <button class="nav" data-page="team"><span>✧</span>AI研究チーム</button>
  <button class="nav" data-page="research"><span>⌬</span>研究</button>
  <button class="nav" data-page="knowledge"><span>▤</span>知識データベース</button>
  <button class="nav" data-page="projects"><span>◈</span>開発</button>
@@ -72,7 +79,13 @@ a{color:#b63e75}
 </aside>
 <main class="main">
 <section id="page-overview" class="page">
- <div class="hero"><div class="eyebrow">自分だけの思考・研究拠点</div><h2>Think. 研究. Build. Evolve.</h2><p>知識を蓄積し、仮説を立て、実験し、開発する。ここは自分だけの研究開発拠点。</p><div class="hero-meta"><span>◉ 個人の知識</span><span>◉ EXPERIMENTAL 研究室メニュー</span><span>◉ 開発拠点</span></div></div>
+ <div class="hero"><div class="eyebrow">自分だけの思考・研究拠点</div><h2>考える。研究する。創る。進化する。</h2><p>知識を蓄積し、仮説を立て、実験し、開発する。ここは自分だけの研究開発拠点。</p><div class="hero-meta"><span>◉ 個人の知識</span><span>◉ 実験と研究の拠点</span><span>◉ 開発拠点</span></div></div>
+ <section class="team-home panel" aria-label="AI研究チーム">
+  <div class="team-head"><div><div class="eyebrow">専門家が集まる研究チーム</div><h3>AI研究チーム</h3><p class="muted">54人の専門家をホーム画面から確認できます。アバターはカラフル、研究室全体の配色は白・ピンク・黒です。</p></div><button class="btn primary" type="button" onclick="nav('team')">チームを見る　›</button></div>
+  <div class="team-stats"><span><b>54人</b> 専門家AI</span><span><b>9部門</b> 専門分野</span><span><b>準備中</b> AI接続</span></div>
+  <div class="avatar-preview" id="homeTeamAvatars"></div>
+  <div class="team-note">現在は専門家の役割・プロフィールを管理する画面です。AI同士の自動会話や実際の回答には、後から安全なAI接続が必要です。</div>
+ </section>
  <div class="metrics">
   <div class="metric"><small>研究テーマ</small><strong id="m研究">0</strong></div><div class="metric"><small>知識メモ</small><strong id="mNotes">0</strong></div><div class="metric"><small>進行中の開発</small><strong id="mProjects">0</strong></div><div class="metric"><small>未完了タスク</small><strong id="mTasks">0</strong></div>
  </div>
@@ -80,39 +93,61 @@ a{color:#b63e75}
  <div class="panel"><h3>最近の活動</h3><div id="recent" class="feed"></div></div></div>
  <div class="panel"><h3>進行中の研究・開発</h3><div id="activeSummary"></div></div>
 </section>
-<section id="page-research" class="page hidden"><div class="section-head"><h2>⌬ 研究 Laboratory</h2><span class="tag">仮説・実験・結果</span></div><div class="panel"><h3>新しい研究テーマ</h3><form id="researchForm" class="formgrid"><input class="field" name="title" placeholder="研究テーマ" required><select class="field" name="status"><option>計画中</option><option>進行中</option><option>保留中</option><option>完了</option></select><textarea class="field wide" name="question" placeholder="研究目的・中心となる問い"></textarea><textarea class="field wide" name="hypothesis" placeholder="仮説・予測"></textarea><textarea class="field wide" name="method" placeholder="調査方法・実験方法"></textarea><button class="btn primary">＋ 研究テーマを登録</button></form></div><div class="panel"><h3>研究記録</h3><div id="researchList"></div></div></section>
-<section id="page-knowledge" class="page hidden"><div class="section-head"><h2>▤ 知識データベース</h2><input class="field search" id="knowledgeSearch" placeholder="知識を検索..."></div><div class="panel"><h3>KNOWLEDGE ENTRY</h3><form id="noteForm" class="formgrid"><input class="field" name="title" placeholder="タイトル" required><input class="field" name="tags" placeholder="タグ（カンマ区切り）"><textarea class="field wide" name="body" placeholder="知識・引用・要約・自分の考察"></textarea><button class="btn primary">＋ 知識を保存</button></form></div><div class="panel"><h3>個人の記録庫</h3><div id="noteList"></div></div></section>
-<section id="page-projects" class="page hidden"><div class="section-head"><h2>◈ 開発 Workshop</h2><span class="tag">制作・試験・公開</span></div><div class="panel"><h3>新しい開発計画</h3><form id="projectForm" class="formgrid"><input class="field" name="title" placeholder="プロジェクト名" required><select class="field" name="status"><option>計画中</option><option>進行中</option><option>一時停止</option><option>完了</option></select><textarea class="field wide" name="goal" placeholder="目的・完成条件"></textarea><input class="field" name="url" placeholder="関連URL（任意）"><button class="btn primary">＋ プロジェクト登録</button></form></div><div class="panel"><h3>開発一覧</h3><div id="projectList"></div></div></section>
+<section id="page-team" class="page hidden">
+ <div class="section-head"><h2>✧ AI研究チーム</h2><span class="tag">54人・9部門</span></div>
+ <div class="panel team-intro"><h3>専門家AIが協力する研究組織</h3><p>各メンバーは専門分野、担当業務、説明方針を持ちます。専門的な内容も、最初は初心者向けの言葉で説明し、必要に応じて数式や詳細な理論へ進みます。</p><div class="team-stats"><span><b>54人</b> メンバー</span><span><b>9部門</b> 専門分野</span><span><b>日本語</b> やさしい説明</span></div></div>
+ <div id="teamDepartments" class="department-grid"></div>
+ <div class="panel"><h3>AI同士の協働方針</h3><ol class="collab-steps"><li><b>依頼を整理</b><span>統括AIが目的と条件を整理します。</span></li><li><b>専門家が個別に検討</b><span>担当分野ごとに根拠と仮説を出します。</span></li><li><b>相互に検証</b><span>矛盾、見落とし、追加確認事項を探します。</span></li><li><b>初心者にも分かる報告</b><span>結論・理由・具体例・専門的な補足の順でまとめます。</span></li></ol><p class="muted">※この協働手順は設計段階です。現在、AIモデルへの接続や自動議論はまだ有効化されていません。</p></div>
+</section>
+<section id="page-research" class="page hidden"><div class="section-head"><h2>⌬ 研究</h2><span class="tag">仮説・実験・結果</span></div><div class="panel"><h3>新しい研究テーマ</h3><form id="researchForm" class="formgrid"><input class="field" name="title" placeholder="研究テーマ" required><select class="field" name="status"><option>計画中</option><option>進行中</option><option>保留中</option><option>完了</option></select><textarea class="field wide" name="question" placeholder="研究目的・中心となる問い"></textarea><textarea class="field wide" name="hypothesis" placeholder="仮説・予測"></textarea><textarea class="field wide" name="method" placeholder="調査方法・実験方法"></textarea><button class="btn primary">＋ 研究テーマを登録</button></form></div><div class="panel"><h3>研究記録</h3><div id="researchList"></div></div></section>
+<section id="page-knowledge" class="page hidden"><div class="section-head"><h2>▤ 知識データベース</h2><input class="field search" id="knowledgeSearch" placeholder="知識を検索..."></div><div class="panel"><h3>知識の登録</h3><form id="noteForm" class="formgrid"><input class="field" name="title" placeholder="タイトル" required><input class="field" name="tags" placeholder="タグ（カンマ区切り）"><textarea class="field wide" name="body" placeholder="知識・引用・要約・自分の考察"></textarea><button class="btn primary">＋ 知識を保存</button></form></div><div class="panel"><h3>個人の記録庫</h3><div id="noteList"></div></div></section>
+<section id="page-projects" class="page hidden"><div class="section-head"><h2>◈ 開発</h2><span class="tag">制作・試験・公開</span></div><div class="panel"><h3>新しい開発計画</h3><form id="projectForm" class="formgrid"><input class="field" name="title" placeholder="プロジェクト名" required><select class="field" name="status"><option>計画中</option><option>進行中</option><option>一時停止</option><option>完了</option></select><textarea class="field wide" name="goal" placeholder="目的・完成条件"></textarea><input class="field" name="url" placeholder="関連URL（任意）"><button class="btn primary">＋ プロジェクト登録</button></form></div><div class="panel"><h3>開発一覧</h3><div id="projectList"></div></div></section>
 <section id="page-tasks" class="page hidden"><div class="section-head"><h2>✓ タスク管理</h2><span class="tag">優先順位・実行</span></div><div class="panel"><h3>新しいタスク</h3><form id="taskForm" class="formgrid"><input class="field wide" name="title" placeholder="タスク名" required><select class="field" name="priority"><option>通常</option><option>高</option><option>最優先</option><option>低</option></select><input class="field" name="due" type="date"><button class="btn primary">＋ タスク追加</button></form></div><div class="panel"><h3>タスク一覧</h3><div id="taskList"></div></div></section>
-<section id="page-analytics" class="page hidden"><div class="section-head"><h2>⌁ 研究 分析</h2><span class="tag">登録データから自動集計</span></div><div class="metrics"><div class="metric"><small>完了したタスク</small><strong id="aDone">0</strong></div><div class="metric"><small>完了率</small><strong id="aRate">0%</strong></div><div class="metric"><small>研究テーマ数</small><strong id="a研究">0</strong></div><div class="metric"><small>知識メモ数</small><strong id="aKnowledge">0</strong></div></div><div class="panel"><h3>研究室メニュー STATUS</h3><div id="analyticsBars"></div><p class="muted">数値はこのブラウザに保存された記録から集計されます。入力データが増えると自動更新されます。</p></div></section>
-<section id="page-ai" class="page hidden"><div class="section-head"><h2>✧ AI 研究 Interface</h2><span class="tag">秘書デスク・第２.４版</span></div>
+<section id="page-analytics" class="page hidden"><div class="section-head"><h2>⌁ 研究 分析</h2><span class="tag">登録データから自動集計</span></div><div class="metrics"><div class="metric"><small>完了したタスク</small><strong id="aDone">0</strong></div><div class="metric"><small>完了率</small><strong id="aRate">0%</strong></div><div class="metric"><small>研究テーマ数</small><strong id="a研究">0</strong></div><div class="metric"><small>知識メモ数</small><strong id="aKnowledge">0</strong></div></div><div class="panel"><h3>研究室の利用状況</h3><div id="analyticsBars"></div><p class="muted">数値はこのブラウザに保存された記録から集計されます。入力データが増えると自動更新されます。</p></div></section>
+<section id="page-ai" class="page hidden"><div class="section-head"><h2>✧ AI研究室</h2><span class="tag">秘書デスク・第２.４版</span></div>
 <div class="panel"><h3>♡ ＡＩ秘書デスク</h3><p class="muted">今日の状況や相談したいことを入力すると、研究室のタスク・研究テーマ・プロジェクトをまとめた相談文を作成します。コピーしてChatGPTに送ることで、AI秘書との相談を始められます。</p>
 <textarea id="secretaryInput" class="field" placeholder="例：今日やることを整理して。仕事のあとに資格勉強も進めたい。"></textarea>
 <div class="row" style="margin-top:9px"><button class="btn primary" id="secretaryBuild">✧ 秘書への相談文を作る</button><button class="btn" id="secretaryCopy">コピー</button><button class="btn" id="secretaryOpen">ChatGPTを開く ↗</button></div>
 <textarea id="secretaryOutput" class="field" style="margin-top:10px;min-height:180px" placeholder="ここにAI秘書への相談文が生成されます..." readonly></textarea>
 <p class="muted">※この段階ではAPIに直接接続していません。相談文をChatGPTに渡す方式です。APIキーを公開ページに埋め込むことはありません。</p></div>
 <div class="panel"><h3>研究相談文の作成</h3><p class="muted">研究テーマやアイデアを入力すると、AIに渡すための整理されたプロンプトを生成します。外部AIへの送信はまだ行いません。</p><textarea id="aiInput" class="field" placeholder="例：機械設計における生成AIの活用可能性を調べたい"></textarea><div class="row" style="margin-top:9px"><button class="btn primary" id="promptBtn">研究プロンプトを生成</button><button class="btn" id="copyPrompt">コピー</button></div><textarea id="aiOutput" class="field" style="margin-top:10px" placeholder="生成された研究プロンプト..." readonly></textarea></div><div class="panel"><h3>ＡＩ直接接続について</h3><p>ChatGPTなどのＡＩ接続を接続するには、サーバー側でAPIキーを安全に管理する仕組みが必要です。GitHub Pages上のHTMLに秘密鍵を直接書かないでください。</p><div class="item"><strong>推奨構成</strong><p>GitHub Pages（画面）＋サーバーレス関数（API中継）＋ＡＩ接続。認証、利用量制限、エラー処理を追加してから公開します。</p></div></div></section>
-<section id="page-settings" class="page hidden"><div class="section-head"><h2>⚙ 設定 Configuration</h2><span class="tag">端末内保存を優先</span></div><div class="panel"><h3>データとプライバシー</h3><p>研究メモ、タスク、プロジェクトはこのブラウザのlocal保存場所に保存されます。同じ端末・同じブラウザで利用できますが、ブラウザデータ消去で失われる可能性があります。</p><div class="row"><button class="btn" id="exportBtn2">データを保存</button><button class="btn" id="importBtn2">保存データを読み込む</button><button class="btn danger" id="clearBtn">すべてのデータを削除</button></div></div><div class="panel"><h3>システム情報</h3><div class="statline"><span>アプリ名</span><b>個人用ＡＩ研究室 第２.５版</b></div><div class="statline"><span>保存場所</span><b>Browser local保存場所</b></div><div class="statline"><span>通信への依存</span><b>基本機能では不要</b></div><div class="statline"><span>ＡＩ接続</span><b>未接続</b></div></div></section>
-</main></div><div class="footer">個人用ＡＩ研究室 // PINK × WHITE × BLACK CYBER 研究室メニュー // VERSION 2.5</div></div>
+<section id="page-settings" class="page hidden"><div class="section-head"><h2>⚙ 設定</h2><span class="tag">端末内保存を優先</span></div><div class="panel"><h3>データとプライバシー</h3><p>研究メモ、タスク、プロジェクトはこのブラウザ内に保存されます。同じ端末・同じブラウザで利用できますが、ブラウザデータ消去で失われる可能性があります。</p><div class="row"><button class="btn" id="exportBtn2">データを保存</button><button class="btn" id="importBtn2">保存データを読み込む</button><button class="btn danger" id="clearBtn">すべてのデータを削除</button></div></div><div class="panel"><h3>システム情報</h3><div class="statline"><span>アプリ名</span><b>個人用ＡＩ研究室 第２.６版</b></div><div class="statline"><span>保存場所</span><b>ブラウザ内保存</b></div><div class="statline"><span>通信への依存</span><b>基本機能では不要</b></div><div class="statline"><span>ＡＩ接続</span><b>未接続</b></div></div></section>
+</main></div><div class="footer">個人用ＡＩ研究室 // 白・ピンク・黒 // 第２.６版</div></div>
 <div id="toast" class="toast hidden"></div>
 <script>
 const KEY='personal-ai-lab-v2';
 const empty=()=>({research:[],notes:[],projects:[],tasks:[],activity:[]});
 let db=load();
-function load(){try{return {...empty(),...JSON.parse(local保存場所.getItem(KEY)||'{}')}}catch(e){return empty()}}
-function save(){local保存場所.setItem(KEY,JSON.stringify(db));render();toast('保存しました')}
+function load(){try{return {...empty(),...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){return empty()}}
+function save(){localStorage.setItem(KEY,JSON.stringify(db));render();toast('保存しました')}
 function id(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
 function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+const departments=[
+ {name:'統括・秘書',members:[['研究室長AI','研究方針と全体調整','👩🏻‍💼'],['秘書AI','予定・メモ・タスク整理','🧚🏻‍♀️'],['進行管理AI','計画と期限の管理','🗂️'],['議論進行AI','専門家同士の議論を整理','🎤'],['判断支援AI','選択肢と根拠を比較','⚖️'],['報告書AI','結果を読みやすくまとめる','📝']]},
+ {name:'CAD・機械設計',members:[['CAD設計AI','2D・3D図面の設計支援','📐'],['機械要素AI','歯車・軸・軸受などを検討','⚙️'],['構造設計AI','機械の構造と配置を検討','🏗️'],['製図・公差AI','寸法と公差を確認','📏'],['逆設計AI','現物から形状を推定','🔎'],['設計最適化AI','強度・重量・費用を比較','💎']]},
+ {name:'材料・強度・機械力学',members:[['材料力学AI','力による変形や応力を分析','🧱'],['機械力学AI','機械の動きと力を分析','🔩'],['振動解析AI','振動や共振を調査','〰️'],['疲労破壊AI','繰り返し荷重と寿命を分析','🛡️'],['材料選定AI','用途に合う材料を比較','🧪'],['破壊解析AI','破損の原因を調査','🔬']]},
+ {name:'熱・流体・エネルギー',members:[['熱力学AI','熱とエネルギーの関係','🔥'],['熱伝導AI','熱の伝わり方を分析','🌡️'],['流体力学AI','空気や水の流れを分析','💧'],['空気圧・油圧AI','圧力を使う機構を検討','🫧'],['冷却・空調AI','冷却や温度管理を研究','❄️'],['省エネAI','エネルギー効率を改善','🌱']]},
+ {name:'製造・生産技術',members:[['加工技術AI','切削・研削などを検討','🛠️'],['金型・成形AI','プレスや成形を研究','🧰'],['溶接・接合AI','部品の接合方法を検討','⚡'],['工程改善AI','製造工程のムダを発見','🏭'],['自動化・ロボットAI','工場の自動化を検討','🤖'],['生産計画AI','生産量と納期を調整','📦']]},
+ {name:'品質・測定・信頼性',members:[['品質管理AI','品質データを分析','🎯'],['統計解析AI','データの傾向を読み取る','📊'],['測定技術AI','測定器と検査方法を検討','🧭'],['不良原因AI','不良の発生原因を調査','🕵️'],['信頼性工学AI','故障率と寿命を分析','⏱️'],['品質改善AI','再発防止策を提案','🌸']]},
+ {name:'CAE・デジタルツイン・世界モデル',members:[['FEM解析AI','部品の応力や変形を計算','🧮'],['CFD解析AI','流れをコンピューターで計算','🌊'],['シミュレーションAI','仮想空間で動きを再現','🪄'],['デジタルツインAI','現実の機械を仮想空間に再現','🪞'],['世界モデルAI','物理現象や環境の変化を予測','🌍'],['予知保全AI','故障の兆候を見つける','🩺']]},
+ {name:'AI・データ・システム開発',members:[['LLM研究AI','大規模言語モデルを研究','🧠'],['追加学習AI','既存AIを専門分野向けに調整','🧬'],['RAG研究AI','資料を検索して回答に活用','📚'],['データ分析AI','実験・測定データを分析','💻'],['AI開発AI','研究室の機能を開発','👩🏽‍💻'],['AI評価AI','回答の正確さを検証','🧫']]},
+ {name:'論文・学習・安全研究',members:[['論文調査AI','国内外の研究論文を探す','🔍'],['文献読解AI','論文をやさしい日本語で解説','📖'],['研究企画AI','新しい研究テーマを提案','💡'],['技術教育AI','初心者向け教材を作成','🎓'],['安全工学AI','機械の危険と対策を検討','⛑️'],['技術倫理AI','研究やAI利用の妥当性を確認','🕊️']]}
+];
+function renderTeam(){
+ const all=departments.flatMap((d,di)=>d.members.map((m,mi)=>({department:d.name,name:m[0],role:m[1],emoji:m[2],color:(di+mi)%9})));
+ document.getElementById('homeTeamAvatars').innerHTML=all.slice(0,12).map(m=>`<div class="avatar av${m.color}" title="${esc(m.name)}">${m.emoji}</div>`).join('')+`<div class="avatar" style="background:#211820;color:white;font-size:12px;font-weight:800">＋42</div>`;
+ document.getElementById('teamDepartments').innerHTML=departments.map((d,di)=>`<div class="department"><h3>${esc(d.name)} <span class="tag">6人</span></h3>${d.members.map((m,mi)=>`<div class="member"><div class="avatar small av${(di+mi)%9}">${m[2]}</div><div class="member-info"><b>${esc(m[0])}</b><small>${esc(m[1])}</small></div><span class="member-status">接続準備中</span></div>`).join('')}</div>`).join('');
+}
 function toast(s){let t=document.getElementById('toast');t.textContent=s;t.classList.remove('hidden');setTimeout(()=>t.classList.add('hidden'),1900)}
 function log(type,title){db.activity.unshift({id:id(),type,title,at:new Date().toLocaleString('ja-JP')});db.activity=db.activity.slice(0,30)}
 function nav(page){document.querySelectorAll('.page').forEach(x=>x.classList.add('hidden'));document.getElementById('page-'+page).classList.remove('hidden');document.querySelectorAll('.nav').forEach(x=>x.classList.toggle('active',x.dataset.page===page));}
 document.querySelectorAll('.nav').forEach(b=>b.addEventListener('click',()=>nav(b.dataset.page)));
 function bind(form,fn){document.getElementById(form).addEventListener('submit',e=>{e.preventDefault();let d=Object.fromEntries(new FormData(e.target));fn(d);e.target.reset();save()})}
-bind('quickForm',d=>{db.notes.unshift({id:id(),title:d.title,body:d.body,tags:d.type,at:new Date().toISOString()});log('CAPTURE',d.title)});
-bind('researchForm',d=>{db.research.unshift({id:id(),...d,at:new Date().toISOString()});log('RESEARCH',d.title)});
-bind('noteForm',d=>{db.notes.unshift({id:id(),...d,at:new Date().toISOString()});log('KNOWLEDGE',d.title)});
-bind('projectForm',d=>{db.projects.unshift({id:id(),...d,at:new Date().toISOString()});log('PROJECT',d.title)});
-bind('taskForm',d=>{db.tasks.unshift({id:id(),...d,done:false,at:new Date().toISOString()});log('MISSION',d.title)});
+bind('quickForm',d=>{db.notes.unshift({id:id(),title:d.title,body:d.body,tags:d.type,at:new Date().toISOString()});log('メモ',d.title)});
+bind('researchForm',d=>{db.research.unshift({id:id(),...d,at:new Date().toISOString()});log('研究',d.title)});
+bind('noteForm',d=>{db.notes.unshift({id:id(),...d,at:new Date().toISOString()});log('知識',d.title)});
+bind('projectForm',d=>{db.projects.unshift({id:id(),...d,at:new Date().toISOString()});log('開発',d.title)});
+bind('taskForm',d=>{db.tasks.unshift({id:id(),...d,done:false,at:new Date().toISOString()});log('タスク',d.title)});
 function del(kind,key){db[kind]=db[kind].filter(x=>x.id!==key);save()}
 function card(x,kind,desc,extra=''){return `<div class="item"><div class="row between"><strong>${esc(x.title)}</strong><span class="tag">${esc(x.status||x.priority||kind.toUpperCase())}</span></div><p>${esc(desc||'')}</p>${extra}<div class="item-actions"><button class="btn mini danger" onclick="del('${kind}','${x.id}')">削除</button></div></div>`}
 function render(){
@@ -121,15 +156,15 @@ function render(){
  document.getElementById('recent').innerHTML=db.activity.length?db.activity.slice(0,8).map(a=>`<div class="statline"><span>${esc(a.type)} · ${esc(a.title)}</span><span>${esc(a.at)}</span></div>`).join(''):'<div class="empty">まだ記録はありません。最初のアイデアを保存しましょう。</div>';
  document.getElementById('activeSummary').innerHTML=[...db.research.slice(0,3).map(x=>card(x,'research',x.question)),...db.projects.slice(0,3).map(x=>card(x,'projects',x.goal))].join('')||'<div class="empty">研究テーマやプロジェクトを登録すると、ここに表示されます。</div>';
  document.getElementById('researchList').innerHTML=db.research.map(x=>card(x,'research',`問い：${x.question||'未設定'} / 仮説：${x.hypothesis||'未設定'} / 方法：${x.method||'未設定'}`)).join('')||'<div class="empty">研究テーマはまだありません。</div>';
- const q=(document.getElementById('knowledgeSearch')?.value||'').to低erCase();
- document.getElementById('noteList').innerHTML=db.notes.filter(x=>(x.title+' '+x.body+' '+x.tags).to低erCase().includes(q)).map(x=>card(x,'notes',x.body,`<div class="muted">タグ：${esc(x.tags||'なし')}</div>`)).join('')||'<div class="empty">知識データはまだありません。</div>';
+ const q=(document.getElementById('knowledgeSearch')?.value||'').toLowerCase();
+ document.getElementById('noteList').innerHTML=db.notes.filter(x=>(x.title+' '+x.body+' '+x.tags).toLowerCase().includes(q)).map(x=>card(x,'notes',x.body,`<div class="muted">タグ：${esc(x.tags||'なし')}</div>`)).join('')||'<div class="empty">知識データはまだありません。</div>';
  document.getElementById('projectList').innerHTML=db.projects.map(x=>card(x,'projects',x.goal,`<div class="muted">${x.url?`<a href="${esc(x.url)}" target="_blank" rel="noopener">関連リンクを開く ↗</a>`:''}</div>`)).join('')||'<div class="empty">プロジェクトはまだありません。</div>';
  document.getElementById('taskList').innerHTML=db.tasks.map(x=>`<div class="item"><label class="checkline"><input type="checkbox" ${x.done?'checked':''} onchange="toggleTask('${x.id}',this.checked)"><div style="flex:1"><strong style="${x.done?'text-decoration:line-through;color:#789':''}">${esc(x.title)}</strong><p>優先度：${esc(x.priority)}　期限：${esc(x.due||'未設定')}</p></div><button class="btn mini danger" onclick="del('tasks','${x.id}')">削除</button></label></div>`).join('')||'<div class="empty">タスクはありません。</div>';
  document.getElementById('aDone').textContent=done;document.getElementById('aRate').textContent=(db.tasks.length?Math.round(done/db.tasks.length*100):0)+'%';document.getElementById('a研究').textContent=db.research.length;document.getElementById('aKnowledge').textContent=db.notes.length;
  const bars=[['研究テーマ',db.research.length],['知識メモ',db.notes.length],['プロジェクト',db.projects.length],['タスク',db.tasks.length]];
  document.getElementById('analyticsBars').innerHTML=bars.map(([n,v])=>`<div class="statline"><span>${n}</span><b>${v}</b></div><div class="progress"><i style="width:${Math.min(100,v*10)}%"></i></div>`).join('');
 }
-window.del=del;window.toggleTask=(key,v)=>{let x=db.tasks.find(x=>x.id===key);if(x){x.done=v;log(v?'COMPLETED':'REOPENED',x.title);local保存場所.setItem(KEY,JSON.stringify(db));render()}};
+window.del=del;window.toggleTask=(key,v)=>{let x=db.tasks.find(x=>x.id===key);if(x){x.done=v;log(v?'完了':'再開',x.title);localStorage.setItem(KEY,JSON.stringify(db));render()}};
 document.getElementById('knowledgeSearch').addEventListener('input',render);
 function exportData(){let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='personal-ai-laboratory-backup.json';a.click();URL.revokeObjectURL(a.href)}
 ['exportBtn','exportBtn2'].forEach(x=>document.getElementById(x).onclick=exportData);
@@ -148,6 +183,7 @@ document.getElementById('secretaryCopy').onclick=async()=>{const t=document.getE
 document.getElementById('secretaryOpen').onclick=()=>window.open('https://chatgpt.com/','_blank','noopener');
 document.getElementById('promptBtn').onclick=()=>{let topic=document.getElementById('aiInput').value.trim();if(!topic){toast('研究テーマを入力してください');return}document.getElementById('aiOutput').value=`あなたは学際的な研究開発アシスタントです。次のテーマについて、根拠と推論を区別して支援してください。\n\n【研究テーマ】\n${topic}\n\n【出力】\n1. 問題設定と背景\n2. 既知の事実と未確認事項\n3. 重要な研究質問\n4. 検証可能な仮説を3つ\n5. 調査・実験計画\n6. 必要な資料・データ\n7. 想定されるリスクと反証条件\n8. 次に実行する具体的な3ステップ\n\n不確実な情報は断定せず、追加調査が必要な点を明記してください。`};
 document.getElementById('copyPrompt').onclick=async()=>{let t=document.getElementById('aiOutput').value;if(!t){toast('先にプロンプトを生成してください');return}try{await navigator.clipboard.writeText(t);toast('コピーしました')}catch(e){document.getElementById('aiOutput').select();toast('テキストを選択しました')}};
+renderTeam();
 render();
 </script>
 </body></html>
