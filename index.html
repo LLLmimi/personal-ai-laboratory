@@ -1,110 +1,197 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#f7dce8">
-<title>Personal AI Laboratory</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fff5fb">
+<title>PERSONAL AI LABORATORY // MOCHI CYBER EDITION</title>
 <style>
-:root{--pink:#d96b9a;--pink2:#f8e5ee;--ink:#27212a;--muted:#827783;--line:#eee5eb;--paper:#fff;--bg:#fbf7fa;--dark:#352b37;--green:#638b78;--amber:#b8864d}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Noto Sans JP","Hiragino Kaku Gothic ProN",sans-serif}
-button,input,textarea,select{font:inherit}button{cursor:pointer}.app{max-width:1180px;margin:auto;padding:22px}
-header{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:22px}.eyebrow{font-size:11px;letter-spacing:.2em;color:var(--pink);font-weight:800}.brand{font-size:clamp(24px,4vw,34px);font-weight:850;letter-spacing:-.04em;margin:4px 0}.sub{color:var(--muted);font-size:13px}.header-actions{display:flex;gap:8px;flex-wrap:wrap}
-.btn{border:1px solid var(--line);background:white;color:var(--ink);border-radius:12px;padding:10px 14px;font-size:13px;font-weight:700}.btn.primary{background:var(--pink);border-color:var(--pink);color:white}.btn.dark{background:var(--dark);color:white;border-color:var(--dark)}.btn.small{padding:7px 10px;font-size:12px}.btn.danger{color:#b34f67}
-.layout{display:grid;grid-template-columns:220px 1fr;gap:18px}.sidebar,.panel,.stat,.hero{background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:0 5px 22px #4b24400a}
-.sidebar{padding:12px;height:max-content;position:sticky;top:12px}.nav{display:flex;align-items:center;gap:10px;width:100%;border:0;background:transparent;padding:13px 12px;text-align:left;border-radius:12px;color:#655b67;font-weight:700;font-size:13px}.nav.active{background:var(--pink2);color:#9d416d}.nav span:first-child{width:20px;text-align:center}.side-note{margin:18px 8px 5px;padding:13px;background:#fbf4f8;border-radius:12px;font-size:11px;color:var(--muted);line-height:1.7}
-main{min-width:0}.hero{padding:22px 24px;background:linear-gradient(115deg,#fff 20%,#fae8f0 100%);margin-bottom:16px;display:flex;justify-content:space-between;gap:20px;align-items:center}.hero h2{font-size:22px;margin:5px 0 7px}.hero p{margin:0;color:var(--muted);font-size:13px;line-height:1.7}.hero-mark{font-size:48px;opacity:.8}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}.stat{padding:15px 17px}.stat .k{font-size:11px;color:var(--muted)}.stat .v{font-size:27px;font-weight:850;margin-top:5px}.stat .hint{font-size:10px;color:var(--muted)}
-.content-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:14px}.panel{padding:18px;margin-bottom:14px}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}.panel h3{margin:0;font-size:15px}.muted{color:var(--muted);font-size:12px}.stack{display:grid;gap:9px}.item{border:1px solid var(--line);border-radius:13px;padding:12px 13px;display:flex;justify-content:space-between;gap:12px;align-items:center}.item strong{font-size:13px}.item p{font-size:11px;color:var(--muted);margin:5px 0 0;line-height:1.5}.tag{display:inline-block;padding:4px 8px;border-radius:99px;background:#f6edf2;color:#9b5576;font-size:10px;font-weight:700;margin:0 4px 3px 0}.tag.green{background:#edf5f0;color:#507b65}.tag.amber{background:#fbf2e7;color:#9b713d}.empty{padding:24px;text-align:center;color:var(--muted);font-size:12px;border:1px dashed #e7d9e2;border-radius:13px}
-.section-title{display:flex;justify-content:space-between;align-items:end;margin:4px 0 14px}.section-title h2{margin:0;font-size:23px}.section-title p{margin:5px 0 0;color:var(--muted);font-size:12px}
-.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:grid;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:11px;color:var(--muted);font-weight:700}.field input,.field textarea,.field select,.search{width:100%;border:1px solid var(--line);border-radius:11px;background:#fff;padding:11px 12px;outline:none;color:var(--ink)}.field textarea{min-height:92px;resize:vertical}.field input:focus,.field textarea:focus,.field select:focus,.search:focus{border-color:#df91b3;box-shadow:0 0 0 3px #f8e5ee}
-.actions{display:flex;gap:7px;flex-wrap:wrap}.toolbar{display:flex;gap:8px;align-items:center;margin-bottom:12px}.toolbar .search{flex:1}
-.task{display:flex;align-items:flex-start;gap:10px}.task input{accent-color:var(--pink);margin-top:3px}.task.done strong{text-decoration:line-through;color:#a69ca6}
-.prompt{white-space:pre-wrap;background:#faf6f9;border:1px solid var(--line);padding:13px;border-radius:12px;font-size:12px;line-height:1.7;color:#5d5260}
-footer{text-align:center;color:#a69ba6;font-size:10px;padding:20px}
-.modal-back{position:fixed;inset:0;background:#20192388;display:none;align-items:center;justify-content:center;padding:16px;z-index:5}.modal-back.show{display:flex}.modal{background:white;border-radius:18px;padding:20px;width:min(620px,100%);max-height:90vh;overflow:auto}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.modal-head h3{margin:0}
-.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#302833;color:white;padding:10px 16px;border-radius:99px;font-size:12px;display:none;z-index:8}
-@media(max-width:800px){.app{padding:14px}.layout{grid-template-columns:1fr}.sidebar{position:static;display:flex;overflow:auto;padding:6px;gap:3px}.nav{white-space:nowrap;width:auto;padding:10px}.side-note{display:none}.stats{grid-template-columns:repeat(2,1fr)}.content-grid{grid-template-columns:1fr}.hero{padding:18px}.hero-mark{font-size:36px}}
-@media(max-width:480px){header{align-items:flex-start;flex-direction:column}.header-actions{width:100%}.header-actions .btn{flex:1}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.section-title{align-items:flex-start;flex-direction:column;gap:10px}}
+:root{--bg:#fff5fb;--panel:#fffafd;--panel2:#fff0f8;--line:#f3c8e2;--cyan:#d84c9c;--pink:#ff63b5;--violet:#9872e8;--text:#49334d;--muted:#9a7d99;--green:#49b99a;--danger:#df6689;--shadow:0 10px 30px #d98ab522}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 88% 0%,#ffe0f1 0,transparent 36%),radial-gradient(ellipse at 0 48%,#eee5ff 0,transparent 35%),linear-gradient(135deg,#fff8fc,#fff1f8 55%,#f8f2ff);color:var(--text);font:14px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh;background-attachment:fixed}body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;background-image:linear-gradient(#e7a8d322 1px,transparent 1px),linear-gradient(90deg,#e7a8d322 1px,transparent 1px);background-size:28px 28px;mask-image:linear-gradient(to bottom,black,transparent 85%)}button,input,textarea,select{font:inherit}button{cursor:pointer}.shell{max-width:1440px;margin:auto;padding:20px;position:relative}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:8px 0 18px}.brand{display:flex;gap:12px;align-items:center}.sigil{width:46px;height:46px;border:1px solid #ef8fc4;border-radius:15px;display:grid;place-items:center;color:#d84c9c;font-weight:900;font-size:17px;background:linear-gradient(145deg,#fff,#ffe2f2);box-shadow:0 0 0 4px #ffe8f4,0 5px 18px #e68abd44}.eyebrow{font-size:10px;letter-spacing:.2em;color:#cf5599;font-weight:800}h1{font-size:18px;letter-spacing:.1em;margin:1px 0;color:#583b61}.status{font-size:11px;color:#42a98b}.top-actions{display:flex;gap:8px;flex-wrap:wrap}.btn{background:linear-gradient(135deg,#fff,#fff0f8);color:#b84589;border:1px solid #edb5d5;padding:9px 12px;border-radius:12px;box-shadow:0 3px 10px #d98ab51c;transition:.18s}.btn:hover{border-color:#dc72ae;box-shadow:0 5px 16px #dc72ae33;transform:translateY(-1px)}.btn.primary{background:linear-gradient(110deg,#f47fba,#b78ae9);border-color:#e58bc2;color:white;font-weight:700;box-shadow:0 5px 15px #dc83bd44}.btn.danger{color:var(--danger);border-color:#edb5c9;background:#fff5f8}.layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:18px;margin-top:18px}.side,.panel,.metric{background:linear-gradient(145deg,#ffffffed,#fff7fcf2);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);backdrop-filter:blur(10px)}.side{padding:14px;height:max-content;position:sticky;top:12px}.side-label{font-size:10px;color:#b58cae;letter-spacing:.18em;margin:10px 8px}.nav{width:100%;text-align:left;background:transparent;border:1px solid transparent;color:#806783;padding:10px;border-radius:12px;margin:2px 0;transition:.18s}.nav.active,.nav:hover{background:linear-gradient(100deg,#ffe6f3,#f1eaff);border-color:#efc2df;color:#bd4b91;box-shadow:inset 3px 0 #e879b5}.nav span{display:inline-block;width:24px;color:#d36ba7}.main{min-width:0}.hero{padding:25px;border-radius:22px;border:1px solid #efb8d8;background:radial-gradient(circle at 88% 18%,#fff9ff99 0 7%,transparent 7.5%),linear-gradient(115deg,#ffe4f2ed,#f0e7ffed 62%,#e5f5ffdd);position:relative;overflow:hidden;box-shadow:0 12px 30px #d98ab522}.hero:after{content:"✧ ･ﾟ: *✧ ･ﾟ:*";position:absolute;font-size:30px;letter-spacing:12px;color:#d879b044;right:12px;top:20px;transform:rotate(-12deg)}.hero h2{font-size:clamp(22px,4vw,34px);margin:4px 0 8px;letter-spacing:.04em;color:#67436f}.hero p{color:#866e8b;max-width:680px;margin:0}.hero-meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:18px;color:#b84d91;font-size:11px;letter-spacing:.08em;font-weight:700}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0}.metric{padding:14px;position:relative;overflow:hidden}.metric:after{content:"✦";position:absolute;right:12px;top:8px;color:#eab4d5;font-size:18px}.metric small{color:var(--muted)}.metric strong{display:block;font-size:26px;margin-top:5px;color:#c9569b;font-variant-numeric:tabular-nums}.grid2{display:grid;grid-template-columns:1.2fr .8fr;gap:14px}.panel{padding:16px;margin-bottom:14px}.panel h3{font-size:13px;letter-spacing:.09em;margin:0 0 13px;color:#bd5595}.panel h3:before{content:"";display:inline-block;width:5px;height:13px;background:linear-gradient(#ff83c2,#a88be9);margin-right:9px;vertical-align:-2px;border-radius:5px}.muted{color:var(--muted)}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}.field{width:100%;background:#fffaff;border:1px solid #ecc9df;border-radius:12px;color:var(--text);padding:11px;outline:none}.field::placeholder{color:#bba4ba}.field:focus{border-color:#db75b1;box-shadow:0 0 0 3px #edb6d933}textarea.field{min-height:105px;resize:vertical}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.formgrid .wide{grid-column:1/-1}.item{border:1px solid #f0d1e4;background:linear-gradient(120deg,#fff,#fff7fc);border-radius:14px;padding:11px;margin:8px 0;box-shadow:0 3px 10px #d98ab511}.item strong{display:block;color:#63466a}.tag{font-size:10px;color:#bd5595;border:1px solid #edc1dd;background:#fff1f8;padding:2px 8px;border-radius:20px}.item p{color:#907b94;margin:6px 0}.item-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.mini{font-size:11px;padding:5px 8px}.progress{height:7px;background:#f4dfed;border-radius:20px;overflow:hidden;margin-top:8px}.progress i{display:block;height:100%;background:linear-gradient(90deg,#f47fba,#aa8be9);border-radius:20px}.hidden{display:none!important}.section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.section-head h2{font-size:20px;margin:0;color:#684b70}.empty{padding:22px;text-align:center;color:var(--muted);border:1px dashed #e8bfd9;border-radius:12px;background:#fff9fd}.feed{max-height:310px;overflow:auto}.checkline{display:flex;gap:9px;align-items:flex-start}.checkline input{accent-color:#db69ac;margin-top:4px}.footer{color:#b18fae;text-align:center;font-size:10px;letter-spacing:.14em;padding:20px}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#fff0f8;border:1px solid #df83b9;color:#9e477f;padding:10px 16px;border-radius:12px;box-shadow:0 5px 20px #d98ab544;z-index:10}.search{max-width:240px}.statline{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin:7px 0}a{color:#b45191}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.side{position:static;display:flex;overflow:auto;gap:5px;padding:8px}.side-label{display:none}.nav{white-space:nowrap;width:auto}.metrics{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}}
+@media(max-width:520px){.shell{padding:11px}.top{align-items:flex-start}.brand h1{font-size:14px}.top-actions .btn{padding:7px 9px}.hero{padding:17px}.hero:after{font-size:19px;right:4px}.formgrid{grid-template-columns:1fr}.formgrid .wide{grid-column:auto}.search{max-width:100%;width:100%}}
+
+/* PINK / WHITE / BLACK glass-cyber redesign */
+:root{--bg:#fff7fb;--panel:rgba(255,255,255,.76);--panel2:#fff0f6;--line:rgba(226,112,165,.30);--cyan:#df5b98;--pink:#ff72ad;--violet:#111;--text:#211820;--muted:#927d89;--green:#398d72;--danger:#c94f76;--shadow:0 18px 48px rgba(54,18,37,.10)}
+body{background:radial-gradient(ellipse at 12% 8%,rgba(255,190,218,.55),transparent 34%),radial-gradient(ellipse at 88% 28%,rgba(255,224,237,.75),transparent 32%),linear-gradient(135deg,#fffafd 0%,#fff1f6 48%,#fce5ef 100%);color:#211820}
+body:before{opacity:.34;background-image:linear-gradient(rgba(217,91,143,.10) 1px,transparent 1px),linear-gradient(90deg,rgba(217,91,143,.10) 1px,transparent 1px);background-size:34px 34px;mask-image:linear-gradient(to bottom,black,transparent 88%)}
+.shell{max-width:1480px}
+.top{border-bottom-color:rgba(32,20,28,.15)}
+.sigil{border-color:#e77cac;color:#161116;background:linear-gradient(145deg,#fff,#ffdce9);box-shadow:0 0 0 5px rgba(255,255,255,.72),0 10px 28px rgba(196,65,119,.20)}
+.eyebrow{color:#c84d83}
+h1,.hero h2,.section-head h2{color:#211820}
+.status{color:#45866f}
+.btn{background:rgba(255,255,255,.78);color:#9e3d6d;border-color:rgba(211,105,151,.38);backdrop-filter:blur(14px)}
+.btn.primary{background:linear-gradient(115deg,#ff8fbc,#e85f9b);border-color:#e86c9f;color:#fff;box-shadow:0 8px 22px rgba(220,79,139,.25)}
+.layout{gap:20px}
+.side,.panel,.metric{background:linear-gradient(145deg,rgba(255,255,255,.86),rgba(255,248,251,.70));border:1px solid rgba(255,255,255,.92);outline:1px solid rgba(218,115,157,.18);box-shadow:0 18px 48px rgba(49,22,34,.09),inset 0 1px 0 rgba(255,255,255,.95);backdrop-filter:blur(18px)}
+.side{background:linear-gradient(160deg,rgba(255,255,255,.88),rgba(255,238,246,.78))}
+.nav{color:#57434e}
+.nav.active,.nav:hover{background:linear-gradient(100deg,#ffe1ed,#fff);border-color:#f1b4ce;color:#a9366a;box-shadow:inset 3px 0 #e85f9b,0 5px 18px rgba(198,70,120,.09)}
+.nav span{color:#d65d92}
+.hero{background:radial-gradient(circle at 85% 20%,rgba(255,255,255,.95) 0 4%,transparent 4.5%),radial-gradient(circle at 80% 70%,rgba(255,255,255,.58),transparent 28%),linear-gradient(115deg,rgba(255,218,233,.92),rgba(255,249,252,.91) 52%,rgba(255,231,241,.88));border:1px solid rgba(255,255,255,.95);box-shadow:0 20px 55px rgba(68,28,46,.12),inset 0 1px 0 #fff}
+.hero:after{color:rgba(194,63,117,.25)}
+.hero p{color:#725d68}
+.hero-meta{color:#a53c70}
+.metric{background:linear-gradient(145deg,rgba(255,255,255,.92),rgba(255,241,247,.78))}
+.metric:after{color:#e99cbb}
+.metric strong{color:#c94f86}
+.panel h3{color:#a83f70}
+.panel h3:before{background:linear-gradient(#ff9fc5,#d94e8b)}
+.field{background:rgba(255,255,255,.84);border-color:#edc3d5;color:#211820;box-shadow:inset 0 2px 5px rgba(64,26,42,.025)}
+.field:focus{border-color:#df6b9e;box-shadow:0 0 0 3px rgba(231,119,164,.18)}
+.item{background:linear-gradient(120deg,rgba(255,255,255,.96),rgba(255,242,248,.82));border-color:rgba(220,150,178,.32);box-shadow:0 7px 18px rgba(60,25,39,.045)}
+.item strong{color:#2b1c25}
+.tag{color:#a63d70;border-color:#efbfd3;background:#fff0f6}
+.progress{background:#f3dce6}.progress i{background:linear-gradient(90deg,#ff9fc4,#d94e8b)}
+.empty{color:#927d89;border-color:#e7b9cc;background:rgba(255,250,252,.8)}
+.toast{background:#241820;border-color:#e875a5;color:#fff;box-shadow:0 10px 35px rgba(34,15,25,.25)}
+a{color:#b63e75}
+.footer{color:#987985}
+/* Mochi: fluffy resident cat + retro TV animation */
+.lab-floor{position:fixed;z-index:3;left:0;right:0;bottom:0;height:42px;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.86));border-top:1px solid rgba(213,104,150,.24);box-shadow:0 -10px 35px rgba(126,47,79,.07);backdrop-filter:blur(9px)}
+.mochi-scene{position:fixed;z-index:5;left:0;right:0;bottom:15px;height:158px;pointer-events:none;overflow:visible}
+.mochi-tv{position:absolute;left:clamp(12px,12vw,170px);bottom:10px;width:104px;height:94px;filter:drop-shadow(0 8px 8px rgba(35,20,27,.22));}
+.tv-case{position:absolute;inset:0 0 10px;background:linear-gradient(145deg,#39343a,#171419 65%,#080709);border:3px solid #0e0c10;border-radius:13px 13px 10px 10px;box-shadow:inset 3px 3px 5px #ffffff20,inset -4px -5px 8px #000,0 0 0 1px #8d6a7b55}
+.tv-screen{position:absolute;left:9px;top:9px;width:66px;height:59px;border-radius:45% 42% 43% 42%;border:4px solid #0b0a0c;background:radial-gradient(ellipse at 48% 45%,#f7b9d5,#dc6c9f 48%,#30202a 100%);box-shadow:inset 0 0 12px #09070a,0 0 10px #f58ab766;overflow:hidden}
+.tv-screen:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 3px,#fff2 4px),linear-gradient(120deg,#fff5,transparent 45%);animation:tvFlicker 2.4s infinite}
+.tv-knobs{position:absolute;right:7px;top:17px;width:13px;height:13px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f7dce8,#76616c 55%,#171217);box-shadow:0 21px 0 -1px #8b7882}
+.tv-feet{position:absolute;bottom:0;left:13px;width:13px;height:12px;background:#211b22;transform:skew(-12deg);box-shadow:64px 0 #211b22}
+.tv-label{position:absolute;bottom:-13px;width:100%;text-align:center;color:#9c667f;font-size:8px;letter-spacing:.14em}
+.mochi{position:absolute;left:58%;bottom:8px;width:126px;height:132px;transform-origin:50% 100%;filter:drop-shadow(0 10px 8px rgba(24,14,20,.23));animation:mochiJourney 19s ease-in-out infinite}
+.mochi-fur{position:absolute;background-color:#171319;background-image:radial-gradient(ellipse at 30% 25%,#514750 0 2%,transparent 18%),radial-gradient(ellipse at 72% 34%,#39323b 0 2%,transparent 20%),radial-gradient(ellipse at 48% 72%,#08070a 0 20%,transparent 65%),repeating-radial-gradient(ellipse at 50% 50%,#302a32 0 1px,#171319 2px 4px);box-shadow:inset 5px 4px 9px #ffffff16,inset -6px -7px 12px #0009}
+.mochi-tail{position:absolute;left:0;top:65px;width:52px;height:47px;border:12px solid #171319;border-left-color:transparent;border-bottom-color:#171319;border-radius:50%;transform:rotate(-25deg);filter:drop-shadow(1px 1px 2px #000);}
+.mochi-body{left:27px;top:66px;width:86px;height:58px;border-radius:48% 52% 42% 45%;position:absolute}
+.mochi-head{left:43px;top:27px;width:68px;height:63px;border-radius:48% 48% 45% 45%;position:absolute}
+.mochi-ear{position:absolute;top:13px;width:27px;height:34px;background:linear-gradient(135deg,#28222a,#0e0c10 70%);clip-path:polygon(48% 0,100% 100%,0 83%);filter:drop-shadow(1px 2px 1px #000)}
+.mochi-ear.left{left:42px;transform:rotate(-12deg)}.mochi-ear.right{left:84px;transform:rotate(12deg)}
+.mochi-ear:after{content:"";position:absolute;inset:9px 7px 5px;background:#a85b78;clip-path:polygon(48% 0,100% 100%,0 83%);opacity:.7}
+.mochi-eye{position:absolute;top:52px;width:9px;height:12px;border-radius:50%;background:radial-gradient(ellipse at 35% 25%,#fff8a8 0 18%,#f5d75c 40%,#b88724 100%);box-shadow:0 0 10px #ffdf65;z-index:2}
+.mochi-eye.left{left:58px}.mochi-eye.right{left:87px}
+.mochi-nose{position:absolute;z-index:3;top:68px;left:76px;width:7px;height:5px;background:#d987a7;clip-path:polygon(50% 100%,0 0,100% 0)}
+.mochi-muzzle{position:absolute;top:68px;left:61px;width:34px;height:17px;border-radius:50%;background:radial-gradient(ellipse,#5c515b 0,#28222a 65%,transparent 70%);opacity:.9}
+.mochi-paw{position:absolute;top:111px;width:27px;height:15px;border-radius:50%;background:radial-gradient(ellipse at 35% 25%,#48404a,#171319 70%);box-shadow:inset 0 2px 4px #ffffff19;z-index:3}
+.mochi-paw.one{left:43px}.mochi-paw.two{left:83px}
+.mochi-arm{position:absolute;z-index:4;left:99px;top:82px;width:29px;height:17px;border-radius:60% 45% 55% 50%;background:radial-gradient(ellipse at 30% 25%,#4a414a,#171319 72%);transform-origin:12px 9px;opacity:0}
+.mochi-name{position:absolute;bottom:-5px;left:37px;width:62px;text-align:center;font-size:9px;font-weight:800;letter-spacing:.15em;color:#9e426f;background:rgba(255,255,255,.88);border:1px solid #e9b3cc;border-radius:20px;padding:2px 5px;backdrop-filter:blur(8px)}
+.mochi-sleep{position:absolute;top:5px;right:2px;color:#c75b91;font-size:14px;font-weight:800;opacity:0;letter-spacing:2px}
+.mochi-scene.sleeping .mochi{animation:mochiSleep 5s ease-in-out infinite;left:calc(58% - 20px)}
+.mochi-scene.sleeping .mochi-eye{height:2px;top:59px;border-radius:50%;background:#d6a04a;box-shadow:none}
+.mochi-scene.sleeping .mochi-sleep{opacity:1;animation:zzz 2s ease-in-out infinite}
+.mochi-scene.punching .mochi{animation:mochiPunch 1.1s ease-in-out 3}
+.mochi-scene.punching .mochi-arm{opacity:1;animation:catPunch .23s ease-in-out 6 alternate}
+.mochi-scene.punching .tv-screen{animation:screenBonk .2s ease-in-out 6 alternate}
+.mochi-scene.walking .mochi-paw{animation:walkPaw .28s ease-in-out infinite alternate}
+.mochi-controls{position:fixed;z-index:7;right:12px;bottom:14px;display:flex;gap:5px;pointer-events:auto}
+.mochi-controls button{font-size:10px;padding:6px 9px;border-radius:20px;background:rgba(255,255,255,.9);border:1px solid #e5a3c1;color:#9f416e;box-shadow:0 4px 14px #7d34451c;backdrop-filter:blur(8px)}
+@keyframes mochiJourney{0%,8%{transform:translateX(0) scaleX(1)}32%{transform:translateX(-32vw) scaleX(1)}35%,48%{transform:translateX(-32vw) scaleX(1)}52%{transform:translateX(-32vw) scaleX(-1)}68%,100%{transform:translateX(0) scaleX(-1)}}
+@keyframes mochiSleep{0%,100%{transform:translateY(0) scaleY(.94)}50%{transform:translateY(5px) scaleY(.9)}}
+@keyframes mochiPunch{0%,100%{transform:translateX(-32vw) rotate(0)}25%,65%{transform:translateX(-32vw) rotate(-5deg)}45%{transform:translateX(-32vw) rotate(5deg)}}
+@keyframes catPunch{from{transform:rotate(-25deg) translateX(0)}to{transform:rotate(48deg) translate(13px,-7px)}}
+@keyframes screenBonk{from{filter:brightness(1)}to{filter:brightness(1.8);box-shadow:0 0 20px #ff83ba}}
+@keyframes walkPaw{from{transform:translateY(0)}to{transform:translateY(-5px)}}
+@keyframes tvFlicker{0%,100%{opacity:.4}50%{opacity:.8}}
+@keyframes zzz{0%{transform:translateY(4px);opacity:0}40%{opacity:1}100%{transform:translateY(-9px);opacity:0}}
+@media(max-width:600px){.mochi-scene{height:130px;bottom:12px}.mochi{transform:scale(.78);transform-origin:bottom left;left:56%}.mochi-tv{transform:scale(.78);transform-origin:bottom left;left:8px;bottom:4px}.mochi-scene.sleeping .mochi{left:calc(56% - 12px)}.mochi-controls{right:5px;bottom:8px;flex-direction:column}.lab-floor{height:30px}}
+
+
 </style>
 </head>
 <body>
-<div class="app">
-<header>
- <div><div class="eyebrow">MY PERSONAL WORKSPACE</div><div class="brand">Personal AI Laboratory</div><div class="sub">考える。記録する。仮説を試す。知識を育てる。</div></div>
- <div class="header-actions"><button class="btn" id="exportBtn">データを書き出す</button><button class="btn" id="importBtn">読み込む</button><button class="btn primary" id="quickAdd">＋ 新規作成</button><input type="file" id="importFile" accept="application/json" hidden></div>
+<div class="shell">
+<header class="top">
+ <div class="brand"><div class="sigil">P·AI</div><div><div class="eyebrow">PRIVATE RESEARCH & DEVELOPMENT SYSTEM</div><h1>PERSONAL AI LABORATORY</h1><div class="status">● SYSTEM ONLINE / LOCAL MODE</div></div></div>
+ <div class="top-actions"><button class="btn" id="exportBtn">↓ EXPORT</button><button class="btn" id="importBtn">↑ IMPORT</button><input id="importFile" type="file" accept="application/json" hidden></div>
 </header>
 <div class="layout">
-<aside class="sidebar">
- <button class="nav active" data-page="home"><span>⌂</span>研究室ホーム</button>
- <button class="nav" data-page="projects"><span>▦</span>研究プロジェクト</button>
- <button class="nav" data-page="experiments"><span>⚗</span>実験・検証ログ</button>
- <button class="nav" data-page="knowledge"><span>▤</span>知識データベース</button>
- <button class="nav" data-page="tasks"><span>☑</span>研究タスク</button>
- <button class="nav" data-page="ai"><span>✧</span>AI研究アシスタント</button>
- <div class="side-note">研究の基本サイクル<br><b>問い → 仮説 → 実験 → 観察 → 考察 → 次の問い</b><br><br>入力データはこのブラウザ内に保存されます。</div>
+<aside class="side">
+ <div class="side-label">WORKSPACE</div>
+ <button class="nav active" data-page="overview"><span>⌂</span>Overview</button>
+ <button class="nav" data-page="research"><span>⌬</span>Research</button>
+ <button class="nav" data-page="knowledge"><span>▤</span>Knowledge Base</button>
+ <button class="nav" data-page="projects"><span>◈</span>Development</button>
+ <button class="nav" data-page="tasks"><span>✓</span>Mission Control</button>
+ <button class="nav" data-page="analytics"><span>⌁</span>Analytics</button>
+ <button class="nav" data-page="ai"><span>✧</span>AI Interface</button>
+ <button class="nav" data-page="settings"><span>⚙</span>System</button>
 </aside>
-<main id="main"></main>
+<main class="main">
+<section id="page-overview" class="page">
+ <div class="hero"><div class="eyebrow">YOUR PRIVATE THINKING ENGINE</div><h2>Think. Research. Build. Evolve.</h2><p>知識を蓄積し、仮説を立て、実験し、開発する。ここは自分だけの研究開発拠点。</p><div class="hero-meta"><span>◉ PERSONAL KNOWLEDGE</span><span>◉ EXPERIMENTAL WORKSPACE</span><span>◉ DEVELOPMENT HUB</span></div></div>
+ <div class="metrics">
+  <div class="metric"><small>RESEARCH THEMES</small><strong id="mResearch">0</strong></div><div class="metric"><small>KNOWLEDGE NOTES</small><strong id="mNotes">0</strong></div><div class="metric"><small>ACTIVE PROJECTS</small><strong id="mProjects">0</strong></div><div class="metric"><small>OPEN TASKS</small><strong id="mTasks">0</strong></div>
+ </div>
+ <div class="grid2"><div class="panel"><h3>QUICK CAPTURE // 思考を記録</h3><form id="quickForm" class="formgrid"><input class="field wide" name="title" placeholder="アイデア・気づきのタイトル" required><textarea class="field wide" name="body" placeholder="思いついたこと、調べたいこと、仮説など"></textarea><select class="field" name="type"><option value="idea">アイデア</option><option value="question">問い・疑問</option><option value="observation">観察</option><option value="todo">やること</option></select><button class="btn primary">＋ 保存する</button></form></div>
+ <div class="panel"><h3>RECENT ACTIVITY</h3><div id="recent" class="feed"></div></div></div>
+ <div class="panel"><h3>ACTIVE RESEARCH & PROJECTS</h3><div id="activeSummary"></div></div>
+</section>
+<section id="page-research" class="page hidden"><div class="section-head"><h2>⌬ Research Laboratory</h2><span class="tag">HYPOTHESIS / EXPERIMENT / RESULT</span></div><div class="panel"><h3>NEW RESEARCH THEME</h3><form id="researchForm" class="formgrid"><input class="field" name="title" placeholder="研究テーマ" required><select class="field" name="status"><option>Planning</option><option>In progress</option><option>On hold</option><option>Completed</option></select><textarea class="field wide" name="question" placeholder="研究目的・中心となる問い"></textarea><textarea class="field wide" name="hypothesis" placeholder="仮説・予測"></textarea><textarea class="field wide" name="method" placeholder="調査方法・実験方法"></textarea><button class="btn primary">＋ 研究テーマを登録</button></form></div><div class="panel"><h3>RESEARCH ARCHIVE</h3><div id="researchList"></div></div></section>
+<section id="page-knowledge" class="page hidden"><div class="section-head"><h2>▤ Knowledge Base</h2><input class="field search" id="knowledgeSearch" placeholder="知識を検索..."></div><div class="panel"><h3>KNOWLEDGE ENTRY</h3><form id="noteForm" class="formgrid"><input class="field" name="title" placeholder="タイトル" required><input class="field" name="tags" placeholder="タグ（カンマ区切り）"><textarea class="field wide" name="body" placeholder="知識・引用・要約・自分の考察"></textarea><button class="btn primary">＋ 知識を保存</button></form></div><div class="panel"><h3>PERSONAL ARCHIVE</h3><div id="noteList"></div></div></section>
+<section id="page-projects" class="page hidden"><div class="section-head"><h2>◈ Development Workshop</h2><span class="tag">BUILD / TEST / SHIP</span></div><div class="panel"><h3>NEW PROJECT</h3><form id="projectForm" class="formgrid"><input class="field" name="title" placeholder="プロジェクト名" required><select class="field" name="status"><option>Planning</option><option>In progress</option><option>Paused</option><option>Completed</option></select><textarea class="field wide" name="goal" placeholder="目的・完成条件"></textarea><input class="field" name="url" placeholder="関連URL（任意）"><button class="btn primary">＋ プロジェクト登録</button></form></div><div class="panel"><h3>PROJECT BOARD</h3><div id="projectList"></div></div></section>
+<section id="page-tasks" class="page hidden"><div class="section-head"><h2>✓ Mission Control</h2><span class="tag">PRIORITY / EXECUTION</span></div><div class="panel"><h3>NEW MISSION</h3><form id="taskForm" class="formgrid"><input class="field wide" name="title" placeholder="タスク名" required><select class="field" name="priority"><option>Normal</option><option>High</option><option>Critical</option><option>Low</option></select><input class="field" name="due" type="date"><button class="btn primary">＋ タスク追加</button></form></div><div class="panel"><h3>TASK QUEUE</h3><div id="taskList"></div></div></section>
+<section id="page-analytics" class="page hidden"><div class="section-head"><h2>⌁ Research Analytics</h2><span class="tag">LIVE FROM YOUR DATA</span></div><div class="metrics"><div class="metric"><small>COMPLETED TASKS</small><strong id="aDone">0</strong></div><div class="metric"><small>COMPLETION RATE</small><strong id="aRate">0%</strong></div><div class="metric"><small>RESEARCH OUTPUT</small><strong id="aResearch">0</strong></div><div class="metric"><small>KNOWLEDGE OUTPUT</small><strong id="aKnowledge">0</strong></div></div><div class="panel"><h3>WORKSPACE STATUS</h3><div id="analyticsBars"></div><p class="muted">数値はこのブラウザに保存された記録から集計されます。入力データが増えると自動更新されます。</p></div></section>
+<section id="page-ai" class="page hidden"><div class="section-head"><h2>✧ AI Research Interface</h2><span class="tag">OPTIONAL API CONNECTION</span></div><div class="panel"><h3>RESEARCH PROMPT BUILDER</h3><p class="muted">研究テーマやアイデアを入力すると、AIに渡すための整理されたプロンプトを生成します。外部AIへの送信はまだ行いません。</p><textarea id="aiInput" class="field" placeholder="例：機械設計における生成AIの活用可能性を調べたい"></textarea><div class="row" style="margin-top:9px"><button class="btn primary" id="promptBtn">研究プロンプトを生成</button><button class="btn" id="copyPrompt">コピー</button></div><textarea id="aiOutput" class="field" style="margin-top:10px" placeholder="生成された研究プロンプト..." readonly></textarea></div><div class="panel"><h3>FUTURE AI CONNECTOR</h3><p>ChatGPTなどのAI APIを接続するには、サーバー側でAPIキーを安全に管理する仕組みが必要です。GitHub Pages上のHTMLに秘密鍵を直接書かないでください。</p><div class="item"><strong>推奨構成</strong><p>GitHub Pages（画面）＋サーバーレス関数（API中継）＋AI API。認証、利用量制限、エラー処理を追加してから公開します。</p></div></div></section>
+<section id="page-settings" class="page hidden"><div class="section-head"><h2>⚙ System Configuration</h2><span class="tag">LOCAL-FIRST</span></div><div class="panel"><h3>DATA & PRIVACY</h3><p>研究メモ、タスク、プロジェクトはこのブラウザのlocalStorageに保存されます。同じ端末・同じブラウザで利用できますが、ブラウザデータ消去で失われる可能性があります。</p><div class="row"><button class="btn" id="exportBtn2">JSONバックアップ</button><button class="btn" id="importBtn2">バックアップを復元</button><button class="btn danger" id="clearBtn">全データを削除</button></div></div><div class="panel"><h3>SYSTEM INFORMATION</h3><div class="statline"><span>Application</span><b>Personal AI Laboratory 2.3</b></div><div class="statline"><span>Storage</span><b>Browser localStorage</b></div><div class="statline"><span>Network dependency</span><b>None for core features</b></div><div class="statline"><span>AI API</span><b>Not connected</b></div></div></section>
+</main></div><div class="footer">PERSONAL AI LABORATORY // PINK × WHITE × BLACK CYBER WORKSPACE // VERSION 2.3</div></div>
+<div class="lab-floor" aria-hidden="true"></div>
+<div class="mochi-scene" id="mochiScene" aria-label="研究室の黒猫もち">
+ <div class="mochi-tv" id="mochiTV" aria-label="古いブラウン管テレビ"><div class="tv-case"></div><div class="tv-screen"></div><div class="tv-knobs"></div><div class="tv-feet"></div><div class="tv-label">RETRO TV</div></div>
+ <div class="mochi" id="mochi"><div class="mochi-tail mochi-fur"></div><div class="mochi-body mochi-fur"></div><div class="mochi-ear left"></div><div class="mochi-ear right"></div><div class="mochi-head mochi-fur"></div><div class="mochi-eye left"></div><div class="mochi-eye right"></div><div class="mochi-muzzle"></div><div class="mochi-nose"></div><div class="mochi-paw one"></div><div class="mochi-paw two"></div><div class="mochi-arm"></div><div class="mochi-sleep">Z z z</div><div class="mochi-name">もち · MOCHI</div></div>
 </div>
-<footer>PERSONAL AI LABORATORY · Your ideas, experiments and knowledge in one place.</footer>
-</div>
-<div class="modal-back" id="modalBack"><div class="modal"><div class="modal-head"><h3 id="modalTitle">新規作成</h3><button class="btn small" id="closeModal">閉じる ✕</button></div><div id="modalBody"></div></div></div>
-<div class="toast" id="toast"></div>
+<div class="mochi-controls"><button id="mochiWalk">🐾 おさんぽ</button><button id="mochiSleep">☾ おひるね</button><button id="mochiPunch">📺 猫パンチ</button></div>
+<div id="toast" class="toast hidden"></div>
 <script>
 const KEY='personal-ai-lab-v2';
-const blank={projects:[],experiments:[],knowledge:[],tasks:[]};
-let db=load(),page='home',edit=null;
-function load(){try{return {...blank,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){return structuredClone(blank)}}
-function save(){localStorage.setItem(KEY,JSON.stringify(db));render()}
+const empty=()=>({research:[],notes:[],projects:[],tasks:[],activity:[]});
+let db=load();
+function load(){try{return {...empty(),...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){return empty()}}
+function save(){localStorage.setItem(KEY,JSON.stringify(db));render();toast('保存しました')}
+function id(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
 function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function date(s){return s?new Date(s).toLocaleDateString('ja-JP'):'日付なし'}
-function toast(s){let t=document.getElementById('toast');t.textContent=s;t.style.display='block';setTimeout(()=>t.style.display='none',2200)}
-function id(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
-function nav(p){page=p;document.querySelectorAll('.nav').forEach(b=>b.classList.toggle('active',b.dataset.page===p));render()}
-document.querySelectorAll('.nav').forEach(b=>b.onclick=()=>nav(b.dataset.page));
-function stat(label,value,hint){return `<div class="stat"><div class="k">${label}</div><div class="v">${value}</div><div class="hint">${hint}</div></div>`}
-function empty(msg){return `<div class="empty">${msg}</div>`}
-function item(title,desc,tag,kind,idv){return `<div class="item"><div style="min-width:0"><strong>${esc(title)}</strong><p>${esc(desc||'')}</p>${tag?`<span class="tag">${esc(tag)}</span>`:''}</div><div class="actions"><button class="btn small" onclick="editItem('${kind}','${idv}')">編集</button><button class="btn small danger" onclick="removeItem('${kind}','${idv}')">削除</button></div></div>`}
+function toast(s){let t=document.getElementById('toast');t.textContent=s;t.classList.remove('hidden');setTimeout(()=>t.classList.add('hidden'),1900)}
+function log(type,title){db.activity.unshift({id:id(),type,title,at:new Date().toLocaleString('ja-JP')});db.activity=db.activity.slice(0,30)}
+function nav(page){document.querySelectorAll('.page').forEach(x=>x.classList.add('hidden'));document.getElementById('page-'+page).classList.remove('hidden');document.querySelectorAll('.nav').forEach(x=>x.classList.toggle('active',x.dataset.page===page));}
+document.querySelectorAll('.nav').forEach(b=>b.addEventListener('click',()=>nav(b.dataset.page)));
+function bind(form,fn){document.getElementById(form).addEventListener('submit',e=>{e.preventDefault();let d=Object.fromEntries(new FormData(e.target));fn(d);e.target.reset();save()})}
+bind('quickForm',d=>{db.notes.unshift({id:id(),title:d.title,body:d.body,tags:d.type,at:new Date().toISOString()});log('CAPTURE',d.title)});
+bind('researchForm',d=>{db.research.unshift({id:id(),...d,at:new Date().toISOString()});log('RESEARCH',d.title)});
+bind('noteForm',d=>{db.notes.unshift({id:id(),...d,at:new Date().toISOString()});log('KNOWLEDGE',d.title)});
+bind('projectForm',d=>{db.projects.unshift({id:id(),...d,at:new Date().toISOString()});log('PROJECT',d.title)});
+bind('taskForm',d=>{db.tasks.unshift({id:id(),...d,done:false,at:new Date().toISOString()});log('MISSION',d.title)});
+function del(kind,key){db[kind]=db[kind].filter(x=>x.id!==key);save()}
+function card(x,kind,desc,extra=''){return `<div class="item"><div class="row between"><strong>${esc(x.title)}</strong><span class="tag">${esc(x.status||x.priority||kind.toUpperCase())}</span></div><p>${esc(desc||'')}</p>${extra}<div class="item-actions"><button class="btn mini danger" onclick="del('${kind}','${x.id}')">削除</button></div></div>`}
 function render(){
- const m=document.getElementById('main');
- if(page==='home'){
- const active=db.projects.filter(x=>x.status!=='完了').length, pending=db.tasks.filter(x=>!x.done).length;
- m.innerHTML=`<section class="hero"><div><div class="eyebrow">RESEARCH DASHBOARD</div><h2>今日の研究を始めよう。</h2><p>気づきを問いに変え、小さく検証し、再利用できる知識として残す。<br>あなたの好奇心を、継続できる研究プロセスに。</p></div><div class="hero-mark">✧</div></section>
- <div class="stats">${stat('進行中のプロジェクト',active,'テーマを育てる')}${stat('実験・検証ログ',db.experiments.length,'試したことの記録')}${stat('知識メモ',db.knowledge.length,'蓄積した知見')}${stat('未完了タスク',pending,'次のアクション')}</div>
- <div class="content-grid"><div><section class="panel"><div class="panel-head"><h3>進行中の研究プロジェクト</h3><button class="btn small" onclick="openForm('projects')">＋ 追加</button></div><div class="stack">${db.projects.filter(x=>x.status!=='完了').slice(0,4).map(x=>item(x.title,x.question||x.description,x.status,'projects',x.id)).join('')||empty('最初の研究テーマを登録しましょう。')}</div></section>
- <section class="panel"><div class="panel-head"><h3>最近の実験・検証</h3><button class="btn small" onclick="openForm('experiments')">＋ 記録</button></div><div class="stack">${[...db.experiments].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,3).map(x=>item(x.title,x.result||x.method,x.outcome,'experiments',x.id)).join('')||empty('試したこと・調べたことを記録できます。')}</div></section></div>
- <div><section class="panel"><div class="panel-head"><h3>次にやること</h3><button class="btn small" onclick="openForm('tasks')">＋ 追加</button></div><div class="stack">${db.tasks.filter(x=>!x.done).slice(0,5).map(x=>`<div class="item task"><input type="checkbox" onchange="toggleTask('${x.id}',this.checked)"><div style="flex:1"><strong>${esc(x.title)}</strong><p>${esc(x.due?'期限 '+date(x.due):'期限未設定')}</p></div></div>`).join('')||empty('未完了タスクはありません。')}</div></section>
- <section class="panel"><h3>研究の進め方</h3><p class="muted" style="line-height:1.9">① 問いを明確にする<br>② 仮説と根拠を書く<br>③ 小さく実験する<br>④ 結果と予想の差を記録する<br>⑤ 次の問い・行動を決める</p></section></div></div>`;
- }else if(page==='projects') listPage('研究プロジェクト','長期的に追いかけたいテーマを、問い・仮説・成果に分けて管理します。','projects');
- else if(page==='experiments') listPage('実験・検証ログ','試した方法、観察した結果、そこから得た学びを残します。','experiments');
- else if(page==='knowledge') listPage('知識データベース','後から検索・再利用できる形で、概念や学びを蓄積します。','knowledge');
- else if(page==='tasks') tasksPage();
- else if(page==='ai') aiPage();
+ const open=db.tasks.filter(x=>!x.done).length,done=db.tasks.filter(x=>x.done).length;
+ document.getElementById('mResearch').textContent=db.research.length;document.getElementById('mNotes').textContent=db.notes.length;document.getElementById('mProjects').textContent=db.projects.filter(x=>x.status!=='Completed').length;document.getElementById('mTasks').textContent=open;
+ document.getElementById('recent').innerHTML=db.activity.length?db.activity.slice(0,8).map(a=>`<div class="statline"><span>${esc(a.type)} · ${esc(a.title)}</span><span>${esc(a.at)}</span></div>`).join(''):'<div class="empty">まだ記録はありません。最初のアイデアを保存しましょう。</div>';
+ document.getElementById('activeSummary').innerHTML=[...db.research.slice(0,3).map(x=>card(x,'research',x.question)),...db.projects.slice(0,3).map(x=>card(x,'projects',x.goal))].join('')||'<div class="empty">研究テーマやプロジェクトを登録すると、ここに表示されます。</div>';
+ document.getElementById('researchList').innerHTML=db.research.map(x=>card(x,'research',`問い：${x.question||'未設定'} / 仮説：${x.hypothesis||'未設定'} / 方法：${x.method||'未設定'}`)).join('')||'<div class="empty">研究テーマはまだありません。</div>';
+ const q=(document.getElementById('knowledgeSearch')?.value||'').toLowerCase();
+ document.getElementById('noteList').innerHTML=db.notes.filter(x=>(x.title+' '+x.body+' '+x.tags).toLowerCase().includes(q)).map(x=>card(x,'notes',x.body,`<div class="muted">タグ：${esc(x.tags||'なし')}</div>`)).join('')||'<div class="empty">知識データはまだありません。</div>';
+ document.getElementById('projectList').innerHTML=db.projects.map(x=>card(x,'projects',x.goal,`<div class="muted">${x.url?`<a href="${esc(x.url)}" target="_blank" rel="noopener">関連リンクを開く ↗</a>`:''}</div>`)).join('')||'<div class="empty">プロジェクトはまだありません。</div>';
+ document.getElementById('taskList').innerHTML=db.tasks.map(x=>`<div class="item"><label class="checkline"><input type="checkbox" ${x.done?'checked':''} onchange="toggleTask('${x.id}',this.checked)"><div style="flex:1"><strong style="${x.done?'text-decoration:line-through;color:#789':''}">${esc(x.title)}</strong><p>優先度：${esc(x.priority)}　期限：${esc(x.due||'未設定')}</p></div><button class="btn mini danger" onclick="del('tasks','${x.id}')">削除</button></label></div>`).join('')||'<div class="empty">タスクはありません。</div>';
+ document.getElementById('aDone').textContent=done;document.getElementById('aRate').textContent=(db.tasks.length?Math.round(done/db.tasks.length*100):0)+'%';document.getElementById('aResearch').textContent=db.research.length;document.getElementById('aKnowledge').textContent=db.notes.length;
+ const bars=[['研究テーマ',db.research.length],['知識メモ',db.notes.length],['プロジェクト',db.projects.length],['タスク',db.tasks.length]];
+ document.getElementById('analyticsBars').innerHTML=bars.map(([n,v])=>`<div class="statline"><span>${n}</span><b>${v}</b></div><div class="progress"><i style="width:${Math.min(100,v*10)}%"></i></div>`).join('');
 }
-function listPage(title,desc,kind){
- const data=db[kind];const fields=kind==='projects'?['title','question','hypothesis','method','success','status']:kind==='experiments'?['title','project','method','result','learning','outcome']:['title','category','summary','source','keywords'];
- const labels={title:'タイトル',question:'研究の問い',hypothesis:'仮説',method:'方法',success:'成功の定義',status:'ステータス',project:'関連プロジェクト',result:'結果・観察',learning:'学び・次の問い',outcome:'判定',category:'分類',summary:'要約・自分の言葉での説明',source:'出典・URL',keywords:'キーワード'};
- const q=kind==='projects'?'問い：':'';
- document.getElementById('main').innerHTML=`<div class="section-title"><div><h2>${title}</h2><p>${desc}</p></div><button class="btn primary" onclick="openForm('${kind}')">＋ 新規登録</button></div><div class="toolbar"><input class="search" id="filter" placeholder="タイトル・内容を検索…" oninput="filterItems('${kind}')"><span class="muted">${data.length}件</span></div><div class="stack" id="list">${data.map(x=>item(x.title,kind==='projects'?x.question:kind==='experiments'?x.learning:x.summary,kind==='projects'?x.status:kind==='experiments'?x.outcome:x.category,kind,x.id)).join('')||empty('まだ登録がありません。右上の「新規登録」から追加できます。')}</div>`;
-}
-function filterItems(kind){let q=document.getElementById('filter').value.toLowerCase();document.getElementById('list').innerHTML=db[kind].filter(x=>JSON.stringify(x).toLowerCase().includes(q)).map(x=>item(x.title,x.question||x.learning||x.summary||x.method,x.status||x.outcome||x.category,kind,x.id)).join('')||empty('該当する項目がありません。')}
-function tasksPage(){document.getElementById('main').innerHTML=`<div class="section-title"><div><h2>研究タスク</h2><p>研究を前に進めるための具体的な次の一歩を管理します。</p></div><button class="btn primary" onclick="openForm('tasks')">＋ タスク追加</button></div><section class="panel"><div class="stack">${db.tasks.map(x=>`<div class="item task ${x.done?'done':''}"><input type="checkbox" ${x.done?'checked':''} onchange="toggleTask('${x.id}',this.checked)"><div style="flex:1"><strong>${esc(x.title)}</strong><p>${esc(x.project||'プロジェクト未設定')} · ${x.due?'期限 '+date(x.due):'期限未設定'}</p></div><button class="btn small" onclick="editItem('tasks','${x.id}')">編集</button><button class="btn small danger" onclick="removeItem('tasks','${x.id}')">削除</button></div>`).join('')||empty('タスクはまだありません。')}</div></section>`}
-function aiPage(){document.getElementById('main').innerHTML=`<div class="section-title"><div><h2>AI研究アシスタント</h2><p>研究の壁打ち・仮説検討・文献読解に使う指示文を生成します。</p></div></div><section class="panel"><div class="field"><label>相談したいテーマ・問い</label><textarea id="aiTopic" placeholder="例：AIを使って学習内容の定着率を高める方法を検証したい"></textarea></div><div class="field" style="margin-top:12px"><label>AIに手伝ってほしいこと</label><select id="aiType"><option>研究計画を設計する</option><option>仮説と反証条件を考える</option><option>実験方法と評価指標を設計する</option><option>資料・論文を批判的に読む</option><option>結果を分析して次の問いを作る</option><option>専門知識を初学者向けに解説する</option></select></div><button class="btn primary" style="margin-top:13px" onclick="makePrompt()">AI相談用プロンプトを作る</button><div id="promptOut" style="margin-top:15px"></div></section><section class="panel"><h3>研究に使える基本フレーム</h3><p class="muted" style="line-height:1.9">・仮説：何が起きると予想するか<br>・根拠：なぜそう考えるか<br>・反証条件：何が観察されたら仮説を見直すか<br>・指標：何を測れば判断できるか<br>・再現性：他の日・条件でも同じ結果になるか</p><p class="muted">※このページはAIサービスと直接接続していません。生成した指示文をChatGPTなどに貼り付けて使います。</p></section>`}
-function makePrompt(){let t=document.getElementById('aiTopic').value.trim(),type=document.getElementById('aiType').value;if(!t){toast('テーマを入力してください');return}let p=`あなたは研究設計を支援するリサーチアシスタントです。\n\n研究テーマ・問い：${t}\n依頼：${type}\n\n次の原則で支援してください。\n1. 事実・推論・仮説を明確に区別する。\n2. 不明な点は不明とし、根拠のない情報を補わない。\n3. 反対仮説、限界、反証条件も示す。\n4. 実行可能な手順と評価指標を具体化する。\n5. 最後に、私が次に行うべき小さな行動を3つ提示する。\n\n出力は、目的／前提／分析／提案／限界／次のアクションの順に整理してください。`;document.getElementById('promptOut').innerHTML=`<div class="prompt" id="promptText">${esc(p)}</div><button class="btn small" style="margin-top:9px" onclick="copyPrompt()">プロンプトをコピー</button>`}
-function copyPrompt(){let t=document.getElementById('promptText').innerText;navigator.clipboard?.writeText(t).then(()=>toast('コピーしました')).catch(()=>toast('テキストを選択してコピーしてください'))}
-function openForm(kind,obj=null){
- edit=obj?{kind,id:obj.id}:null;const title=({projects:'研究プロジェクト',experiments:'実験・検証ログ',knowledge:'知識メモ',tasks:'研究タスク'})[kind];document.getElementById('modalTitle').textContent=(obj?'編集：':'新規登録：')+title;
- let defs={projects:[['title','タイトル','text'],['question','研究の問い','textarea'],['hypothesis','仮説','textarea'],['method','検証方法・計画','textarea'],['success','成功の定義・評価指標','text'],['status','ステータス','select',['アイデア','進行中','保留','完了']]],experiments:[['title','実験・検証タイトル','text'],['project','関連プロジェクト','text'],['method','方法・条件','textarea'],['result','結果・観察','textarea'],['learning','考察・学び・次の問い','textarea'],['outcome','判定','select',['支持','一部支持','不支持','保留']]],knowledge:[['title','タイトル・概念','text'],['category','分類','text'],['summary','要約・自分の言葉での説明','textarea'],['source','出典・URL','text'],['keywords','キーワード','text']],tasks:[['title','タスク','text'],['project','関連プロジェクト','text'],['due','期限','date']]};
- let d=defs[kind],html=`<form id="entryForm"><div class="form-grid">`;d.forEach(([key,label,type,opts])=>{let val=obj?.[key]||'';html+=`<div class="field ${type==='textarea'?'full':''}"><label>${label}</label>${type==='textarea'?`<textarea name="${key}">${esc(val)}</textarea>`:type==='select'?`<select name="${key}">${opts.map(o=>`<option ${val===o?'selected':''}>${o}</option>`).join('')}</select>`:`<input name="${key}" type="${type}" value="${esc(val)}" ${key==='title'?'required':''}>`}</div>`});html+=`</div><div class="actions" style="margin-top:16px"><button class="btn primary" type="submit">保存する</button><button class="btn" type="button" id="cancelForm">キャンセル</button></div></form>`;
- document.getElementById('modalBody').innerHTML=html;document.getElementById('modalBack').classList.add('show');document.getElementById('cancelForm').onclick=closeModal;document.getElementById('entryForm').onsubmit=e=>{e.preventDefault();let data=Object.fromEntries(new FormData(e.target).entries());if(kind==='tasks')data.done=obj?.done||false;data.id=obj?.id||id();if(kind==='experiments'||kind==='knowledge')data.date=obj?.date||new Date().toISOString().slice(0,10);let idx=db[kind].findIndex(x=>x.id===data.id);if(idx>=0)db[kind][idx]=data;else db[kind].unshift(data);closeModal();save();toast('保存しました')};
-}
-function closeModal(){document.getElementById('modalBack').classList.remove('show')}
-function editItem(kind,idv){let obj=db[kind].find(x=>x.id===idv);if(obj)openForm(kind,obj)}
-function removeItem(kind,idv){if(!confirm('この項目を削除しますか？'))return;db[kind]=db[kind].filter(x=>x.id!==idv);save();toast('削除しました')}
-function toggleTask(idv,v){let x=db.tasks.find(x=>x.id===idv);if(x){x.done=v;save()}}
-function quick(){let k=prompt('作成するものを選んでください：\n1 = 研究プロジェクト\n2 = 実験・検証ログ\n3 = 知識メモ\n4 = タスク');let map={'1':'projects','2':'experiments','3':'knowledge','4':'tasks'};if(map[k])openForm(map[k])}
-document.getElementById('quickAdd').onclick=quick;document.getElementById('closeModal').onclick=closeModal;document.getElementById('exportBtn').onclick=()=>{let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='personal-ai-lab-backup.json';a.click();URL.revokeObjectURL(a.href);toast('バックアップを書き出しました')};
-document.getElementById('importBtn').onclick=()=>document.getElementById('importFile').click();document.getElementById('importFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let x=JSON.parse(await f.text());if(!x||!Array.isArray(x.projects)||!Array.isArray(x.tasks))throw Error();if(confirm('現在のデータを読み込んだデータで置き換えますか？')){db={...blank,...x};save();toast('読み込みました')}}catch(err){alert('このファイルは読み込めませんでした。')}e.target.value=''};
+window.del=del;window.toggleTask=(key,v)=>{let x=db.tasks.find(x=>x.id===key);if(x){x.done=v;log(v?'COMPLETED':'REOPENED',x.title);localStorage.setItem(KEY,JSON.stringify(db));render()}};
+document.getElementById('knowledgeSearch').addEventListener('input',render);
+function exportData(){let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='personal-ai-laboratory-backup.json';a.click();URL.revokeObjectURL(a.href)}
+['exportBtn','exportBtn2'].forEach(x=>document.getElementById(x).onclick=exportData);
+['importBtn','importBtn2'].forEach(x=>document.getElementById(x).onclick=()=>document.getElementById('importFile').click());
+document.getElementById('importFile').onchange=async e=>{try{let d=JSON.parse(await e.target.files[0].text());db={...empty(),...d};save();toast('バックアップを復元しました')}catch(err){toast('ファイルを読み込めませんでした')}e.target.value=''};
+document.getElementById('clearBtn').onclick=()=>{if(confirm('保存した研究・メモ・タスクをすべて削除します。この操作は取り消せません。')){db=empty();save()}};
+document.getElementById('promptBtn').onclick=()=>{let topic=document.getElementById('aiInput').value.trim();if(!topic){toast('研究テーマを入力してください');return}document.getElementById('aiOutput').value=`あなたは学際的な研究開発アシスタントです。次のテーマについて、根拠と推論を区別して支援してください。\n\n【研究テーマ】\n${topic}\n\n【出力】\n1. 問題設定と背景\n2. 既知の事実と未確認事項\n3. 重要な研究質問\n4. 検証可能な仮説を3つ\n5. 調査・実験計画\n6. 必要な資料・データ\n7. 想定されるリスクと反証条件\n8. 次に実行する具体的な3ステップ\n\n不確実な情報は断定せず、追加調査が必要な点を明記してください。`};
+document.getElementById('copyPrompt').onclick=async()=>{let t=document.getElementById('aiOutput').value;if(!t){toast('先にプロンプトを生成してください');return}try{await navigator.clipboard.writeText(t);toast('コピーしました')}catch(e){document.getElementById('aiOutput').select();toast('テキストを選択しました')}};
+// Mochi's autonomous routine and direct play controls
+const mochiScene=document.getElementById('mochiScene');
+let mochiTimer=null;
+function mochiMode(mode){mochiScene.classList.remove('sleeping','punching','walking');if(mode==='sleep'){mochiScene.classList.add('sleeping')}else if(mode==='punch'){mochiScene.classList.add('punching')}else if(mode==='walk'){mochiScene.classList.add('walking')} }
+function mochiRoutine(){mochiMode('walk');setTimeout(()=>mochiMode('sleep'),6500);setTimeout(()=>mochiMode('punch'),11500);setTimeout(()=>mochiMode('walk'),15000)}
+document.getElementById('mochiWalk').addEventListener('click',()=>{mochiMode('walk');toast('もちがおさんぽ中…')});
+document.getElementById('mochiSleep').addEventListener('click',()=>{mochiMode('sleep');toast('もちがおひるね中…')});
+document.getElementById('mochiPunch').addEventListener('click',()=>{mochiMode('punch');toast('もちの猫パンチ！')});
+mochiRoutine();mochiTimer=setInterval(mochiRoutine,19000);
 render();
 </script>
 </body></html>
