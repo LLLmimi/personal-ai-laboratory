@@ -79,13 +79,20 @@ a{color:#b63e75}
 </aside>
 <main class="main">
 <section id="page-overview" class="page">
- <div class="hero"><div class="eyebrow">自分だけの思考・研究拠点</div><h2>考える。研究する。創る。進化する。</h2><p>知識を蓄積し、仮説を立て、実験し、開発する。ここは自分だけの研究開発拠点。</p><div class="hero-meta"><span>◉ 個人の知識</span><span>◉ 実験と研究の拠点</span><span>◉ 開発拠点</span></div></div>
  <section class="team-home panel" aria-label="AI研究チーム">
   <div class="team-head"><div><div class="eyebrow">専門家が集まる研究チーム</div><h3>AI研究チーム</h3><p class="muted">54人の専門家をホーム画面から確認できます。アバターはカラフル、研究室全体の配色は白・ピンク・黒です。</p></div><button class="btn primary" type="button" onclick="nav('team')">チームを見る　›</button></div>
   <div class="team-stats"><span><b>54人</b> 専門家AI</span><span><b>9部門</b> 専門分野</span><span><b>準備中</b> AI接続</span></div>
-  <div class="avatar-preview" id="homeTeamAvatars"></div>
+  <div class="avatar-preview" id="homeTeamAvatars">
+   <div class="avatar av0">🧑🏻‍🔬</div><div class="avatar av1">👩🏼‍💻</div>
+   <div class="avatar av2">👨🏽‍🔧</div><div class="avatar av3">👩🏾‍🔬</div>
+   <div class="avatar av4">🧑🏼‍🏭</div><div class="avatar av5">👩🏻‍🎓</div>
+   <div class="avatar av6">👨🏿‍💻</div><div class="avatar av7">👩🏽‍🔬</div>
+   <div class="avatar av8">🧑🏻‍💼</div><div class="avatar av0">＋45</div>
+  </div>
   <div class="team-note">現在は専門家の役割・プロフィールを管理する画面です。AI同士の自動会話や実際の回答には、後から安全なAI接続が必要です。</div>
  </section>
+ <div class="hero"><div class="eyebrow">自分だけの思考・研究拠点</div><h2>考える。研究する。創る。進化する。</h2><p>知識を蓄積し、仮説を立て、実験し、開発する。ここは自分だけの研究開発拠点。</p><div class="hero-meta"><span>◉ 個人の知識</span><span>◉ 実験と研究の拠点</span><span>◉ 開発拠点</span></div></div>
+
  <div class="metrics">
   <div class="metric"><small>研究テーマ</small><strong id="m研究">0</strong></div><div class="metric"><small>知識メモ</small><strong id="mNotes">0</strong></div><div class="metric"><small>進行中の開発</small><strong id="mProjects">0</strong></div><div class="metric"><small>未完了タスク</small><strong id="mTasks">0</strong></div>
  </div>
@@ -111,8 +118,8 @@ a{color:#b63e75}
 <textarea id="secretaryOutput" class="field" style="margin-top:10px;min-height:180px" placeholder="ここにAI秘書への相談文が生成されます..." readonly></textarea>
 <p class="muted">※この段階ではAPIに直接接続していません。相談文をChatGPTに渡す方式です。APIキーを公開ページに埋め込むことはありません。</p></div>
 <div class="panel"><h3>研究相談文の作成</h3><p class="muted">研究テーマやアイデアを入力すると、AIに渡すための整理されたプロンプトを生成します。外部AIへの送信はまだ行いません。</p><textarea id="aiInput" class="field" placeholder="例：機械設計における生成AIの活用可能性を調べたい"></textarea><div class="row" style="margin-top:9px"><button class="btn primary" id="promptBtn">研究プロンプトを生成</button><button class="btn" id="copyPrompt">コピー</button></div><textarea id="aiOutput" class="field" style="margin-top:10px" placeholder="生成された研究プロンプト..." readonly></textarea></div><div class="panel"><h3>ＡＩ直接接続について</h3><p>ChatGPTなどのＡＩ接続を接続するには、サーバー側でAPIキーを安全に管理する仕組みが必要です。GitHub Pages上のHTMLに秘密鍵を直接書かないでください。</p><div class="item"><strong>推奨構成</strong><p>GitHub Pages（画面）＋サーバーレス関数（API中継）＋ＡＩ接続。認証、利用量制限、エラー処理を追加してから公開します。</p></div></div></section>
-<section id="page-settings" class="page hidden"><div class="section-head"><h2>⚙ 設定</h2><span class="tag">端末内保存を優先</span></div><div class="panel"><h3>データとプライバシー</h3><p>研究メモ、タスク、プロジェクトはこのブラウザ内に保存されます。同じ端末・同じブラウザで利用できますが、ブラウザデータ消去で失われる可能性があります。</p><div class="row"><button class="btn" id="exportBtn2">データを保存</button><button class="btn" id="importBtn2">保存データを読み込む</button><button class="btn danger" id="clearBtn">すべてのデータを削除</button></div></div><div class="panel"><h3>システム情報</h3><div class="statline"><span>アプリ名</span><b>個人用ＡＩ研究室 第２.６版</b></div><div class="statline"><span>保存場所</span><b>ブラウザ内保存</b></div><div class="statline"><span>通信への依存</span><b>基本機能では不要</b></div><div class="statline"><span>ＡＩ接続</span><b>未接続</b></div></div></section>
-</main></div><div class="footer">個人用ＡＩ研究室 // 白・ピンク・黒 // 第２.６版</div></div>
+<section id="page-settings" class="page hidden"><div class="section-head"><h2>⚙ 設定</h2><span class="tag">端末内保存を優先</span></div><div class="panel"><h3>データとプライバシー</h3><p>研究メモ、タスク、プロジェクトはこのブラウザ内に保存されます。同じ端末・同じブラウザで利用できますが、ブラウザデータ消去で失われる可能性があります。</p><div class="row"><button class="btn" id="exportBtn2">データを保存</button><button class="btn" id="importBtn2">保存データを読み込む</button><button class="btn danger" id="clearBtn">すべてのデータを削除</button></div></div><div class="panel"><h3>システム情報</h3><div class="statline"><span>アプリ名</span><b>個人用ＡＩ研究室 第２.７版</b></div><div class="statline"><span>保存場所</span><b>ブラウザ内保存</b></div><div class="statline"><span>通信への依存</span><b>基本機能では不要</b></div><div class="statline"><span>ＡＩ接続</span><b>未接続</b></div></div></section>
+</main></div><div class="footer">個人用ＡＩ研究室 // 白・ピンク・黒 // 第２.７版</div></div>
 <div id="toast" class="toast hidden"></div>
 <script>
 const KEY='personal-ai-lab-v2';
@@ -135,8 +142,10 @@ const departments=[
 ];
 function renderTeam(){
  const all=departments.flatMap((d,di)=>d.members.map((m,mi)=>({department:d.name,name:m[0],role:m[1],emoji:m[2],color:(di+mi)%9})));
- document.getElementById('homeTeamAvatars').innerHTML=all.slice(0,12).map(m=>`<div class="avatar av${m.color}" title="${esc(m.name)}">${m.emoji}</div>`).join('')+`<div class="avatar" style="background:#211820;color:white;font-size:12px;font-weight:800">＋42</div>`;
- document.getElementById('teamDepartments').innerHTML=departments.map((d,di)=>`<div class="department"><h3>${esc(d.name)} <span class="tag">6人</span></h3>${d.members.map((m,mi)=>`<div class="member"><div class="avatar small av${(di+mi)%9}">${m[2]}</div><div class="member-info"><b>${esc(m[0])}</b><small>${esc(m[1])}</small></div><span class="member-status">接続準備中</span></div>`).join('')}</div>`).join('');
+ const preview=document.getElementById('homeTeamAvatars');
+ const listing=document.getElementById('teamDepartments');
+ if(preview) preview.innerHTML=all.slice(0,9).map(m=>`<div class="avatar av${m.color}" title="${esc(m.name)}">${m.emoji}</div>`).join('')+`<div class="avatar" style="background:#211820;color:white;font-size:12px;font-weight:800">＋45</div>`;
+ if(listing) listing.innerHTML=departments.map((d,di)=>`<div class="department"><h3>${esc(d.name)} <span class="tag">6人</span></h3>${d.members.map((m,mi)=>`<div class="member"><div class="avatar small av${(di+mi)%9}">${m[2]}</div><div class="member-info"><b>${esc(m[0])}</b><small>${esc(m[1])}</small></div><span class="member-status">接続準備中</span></div>`).join('')}</div>`).join('');
 }
 function toast(s){let t=document.getElementById('toast');t.textContent=s;t.classList.remove('hidden');setTimeout(()=>t.classList.add('hidden'),1900)}
 function log(type,title){db.activity.unshift({id:id(),type,title,at:new Date().toLocaleString('ja-JP')});db.activity=db.activity.slice(0,30)}
